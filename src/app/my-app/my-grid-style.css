@@ -1,0 +1,153 @@
+
+.size-calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-grid {
+  width: 100%;
+}
+
+
+:host ::ng-deep .k-grid td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500); /* Row border */
+  /*border-right: 1px solid #d1d5db;  !* Optional: for vertical cell borders *!*/
+}
+
+/* Remove right border from the last cell to avoid double borders */
+:host ::ng-deep .k-grid td.k-table-td:last-child {
+  border-right: none;
+}
+
+:host ::ng-deep .k-grid tr.k-table-row:last-child td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500) !important; /* or your preferred border color */
+}
+
+/*
+  This is the rule to control the width of the expand/collapse column.
+*/
+/*:host ::ng-deep .k-grid .k-hierarchy-cell {*/
+/*  width: 10px !important;*/
+/*}*/
+
+/*:host ::ng-deep .k-grid th.k-hierarchy-cell,*/
+/*:host ::ng-deep .k-grid td.k-hierarchy-cell {*/
+/*  width: 15px !important;*/
+/*  min-width: 15px !important; !* Menambahkan min-width untuk keamanan *!*/
+/*  max-width: 15px !important; !* Menambahkan max-width untuk keamanan *!*/
+/*  flex-basis: 15px !important; !* Menambahkan flex-basis jika grid menggunakan layout flexbox *!*/
+/*}*/
+
+/*.k-grid .k-hierarchy-col, .k-grid .k-table-th.k-hierarchy-cell { width: 10px !important; min-width: 10px !important; max-width: 10px !important; }*/
+:host ::ng-deep .k-grid .k-hierarchy-col,
+:host ::ng-deep .k-grid .k-table-th.k-hierarchy-cell {
+  width: 10px !important; min-width: 10px !important; max-width: 10px !important;
+}
+
+
+
+
+
+
+
+/*@media (min-width: 3740px) {*/
+/*  .font-grid-header {*/
+/*    font-size: 13px !important;*/
+/*    font-family: 'Montserrat', sans-serif;font-weight: 400;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-footer {*/
+/*    font-size: 13px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-value {*/
+/*    font-size: 13px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;*/
+/*  }*/
+/*}*/
+
+@media (max-width: 1080px)
+{
+
+  .font-grid-header {
+    font-size: 9px !important;
+    font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;
+  }
+
+  .font-grid-value {
+    font-size: 9px !important;
+    font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;
+  }
+
+  .font-grid-footer {
+    font-size: 9px !important;
+    font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;
+  }
+
+  .font-tab-header {
+    font-size: 9px !important;
+    font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;
+  }
+}
+
+
+/*@media (min-width: 768px) {*/
+/*  .font-grid-header {*/
+/*    font-size: 11px !important;*/
+/*    font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-value {*/
+/*    font-size: 11px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-footer {*/
+/*    font-size: 11px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;*/
+/*  }*/
+/*}*/
+
+
+@media  (min-width: 1919px) {
+  .font-grid-header {
+    font-size: 12px !important;
+    font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;
+  }
+
+  .font-grid-value {
+    font-size: 12px !important;
+    font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;
+  }
+
+  .font-grid-footer {
+    font-size: 12px !important;
+    font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;
+  }
+
+  .font-tab-header {
+    font-size: 13px !important;
+    font-family: 'Montserrat', sans-serif;font-weight: 400;font-style: normal;
+  }
+}
+
+/*@media (min-width: 1024px) {*/
+/*  .font-grid-header {*/
+/*    font-size: 12px !important;*/
+/*    font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-value {*/
+/*    font-size: 11px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;*/
+/*  }*/
+
+/*  .font-grid-footer {*/
+/*    font-size: 11px !important;*/
+/*    font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;*/
+/*  }*/
+
+/*}*/
+

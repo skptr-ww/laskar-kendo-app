@@ -1,0 +1,189 @@
+<app-my-header [header]="'Update Data Supplier TBS'" optionstyle="primary" [showIcon]="true"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>
+
+<div class="grid grid-cols-4 gap-2 mt-20">
+  <div class="col-span-3 main-container sh-box p-5">
+    <section id="Input-Data">
+      <form class="p-4 md:p-6 lg:p-8" [formGroup]="frmSupplier" novalidate>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="col-span-2">
+            <kendo-radiobutton #checked value="Tbs" size="large" formControlName="type" (change)="InputValueChange($event, 'type')"></kendo-radiobutton>
+            @if(frmSupplier.get('type')?.value === 'Tbs') {
+              <kendo-label class="text-sm font-medium text-green-500 mb-1 sh-text">TBS</kendo-label>&nbsp;&nbsp;&nbsp;&nbsp;
+            }@else {
+              <kendo-label class="text-sm font-medium text-gray-500 mb-1">TBS</kendo-label>&nbsp;&nbsp;&nbsp;&nbsp;
+            }
+
+            <kendo-radiobutton #unchecked value="Cpo" formControlName="type" (change)="InputValueChange($event, 'type')"></kendo-radiobutton>
+            @if(frmSupplier.get('type')?.value === 'Cpo') {
+              <kendo-label class="text-sm font-medium text-orange-500 mb-1 sh-text">CPO / Palm Kernel</kendo-label>&nbsp;&nbsp;&nbsp;&nbsp;
+            }@else {
+              <kendo-label class="text-sm font-medium text-gray-500 mb-1">CPO / Palm Kernel</kendo-label>&nbsp;&nbsp;&nbsp;&nbsp;
+            }
+          </div>
+          <!-- Left column -->
+          <div class="space-y-4">
+            <!-- Supplier ID -->
+            <div>
+              <label for="id" class="block text-sm font-medium text-gray-500 mb-1">Supplier ID<span class="text-red-500">*</span></label>
+              <input kendoTextBox id="id" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="id" placeholder="Enter supplier ID" appUppercase/>
+              @if(frmSupplier.get('id')?.invalid && (frmSupplier.get('id')?.dirty || frmSupplier.get('id')?.touched)) {
+                <div class="text-xs text-red-600 mt-1">
+                  ID is required.
+                </div>
+              }
+            </div>
+
+            <!-- Supplier Name -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-500 mb-1">Supplier Name<span class="text-red-500">*</span></label>
+              <input kendoTextBox id="name" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="name" placeholder="Enter supplier name" appUppercase/>
+              <div class="text-xs text-red-600 mt-1" *ngIf="frmSupplier.get('name')?.invalid && (frmSupplier.get('name')?.dirty || frmSupplier.get('name')?.touched)">
+                Name is required.
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div>
+              <label for="address" class="block text-sm font-medium text-gray-500 mb-1">Address</label>
+              <kendo-textarea id="address" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                              formControlName="address" [rows]="3" placeholder="Enter address"></kendo-textarea>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-500 mb-1">Phone<span class="text-red-500">*</span></label>
+              <input kendoTextBox id="phone" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="phone" inputmode="numeric" pattern="^[0-9]*$" placeholder="Numbers only" />
+              <div class="text-xs text-red-600 mt-1" *ngIf="frmSupplier.get('phone')?.invalid && (frmSupplier.get('phone')?.dirty || frmSupplier.get('phone')?.touched)">
+                Phone is required and must contain digits only.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-500 mb-1">Email</label>
+              <input kendoTextBox id="email" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="email" type="email" placeholder="name@example.com" />
+              @if(frmSupplier.get('email')?.invalid && (frmSupplier.get('email')?.dirty || frmSupplier.get('email')?.touched)) {
+                <div class="text-xs text-red-600 mt-1">
+                  format email xxx&#64;xxxxx.xxx
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Right column -->
+          <div class="space-y-4">
+            <!-- Contact Person -->
+            <div>
+              <label for="contact_person" class="block text-sm font-medium text-gray-500 mb-1">Contact Person with Hp Number </label>
+              <input kendoTextBox id="contact_person" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="contact_person" placeholder="Enter contact person with Hp number" />
+            </div>
+
+            <!-- NPWP -->
+            <div>
+              <label for="npwp" class="block text-sm font-medium text-gray-500 mb-1">NPWP</label>
+              <input kendoTextBox id="npwp" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                     formControlName="npwp" placeholder="Enter NPWP" />
+            </div>
+
+            <!-- Bank Account Group -->
+            <div formGroupName="bank_account" class="border rounded-md p-4 bg-gray-300 shadow-sm border-b-gray-200 sh-icon">
+              <div class="font-semibold text-green-700 mb-3 shadow text-xl bg-green-100 rounded-sm">
+                <span class="fquicksand-500 ml-3 text-xl ">Bank Account</span>
+                </div>
+              <div class="grid grid-cols-1 gap-2 mt-4">
+                <div>
+                  <label for="bank_name" class="block text-sm font-medium text-gray-500 fmontserrat-400 text-shadow-xs shadow-black">Bank Name</label>
+                  <input kendoTextBox id="bank_name" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                         formControlName="bank_name" placeholder="Enter bank name" />
+                </div>
+                <div>
+                  <label for="bank_account_number" class="block text-sm font-medium text-gray-500  fmontserrat-400 text-shadow-xs shadow-black">Account Number</label>
+                  <input kendoTextBox id="bank_account_number" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                         formControlName="bank_account_number" placeholder="Enter account number" />
+                </div>
+                <div>
+                  <label for="cabang" class="block text-sm font-medium text-gray-500  fmontserrat-400 text-shadow-xs shadow-black">Cabang</label>
+                  <input kendoTextBox id="cabang" class="w-full sh-text" [ngStyle]="{ color: myButton.isUpdateMode ? '#37bf37' : 'white' }"
+                         formControlName="cabang" placeholder="Enter branch (cabang)" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+    <!--  Button Section-->
+    <section id="button-section">
+      <div class="w-full flex justify-center">
+        <div class="">
+          @if (myButton.save.text === 'Save') {
+            <button kendoButton class="sh-icon sh-text" themeColor="success" [svgIcon]="checkIcon" style="width: 100px"
+                    [disabled]="!frmSupplier.valid" (click)="MyButtonAction('save')">Save
+            </button>&nbsp;&nbsp;
+          } @else {
+            <button kendoButton class="sh-icon sh-text" themeColor="info" [svgIcon]="checkIcon" style="width: 100px"
+                    (click)="MyButtonAction('update')">Update
+            </button>&nbsp;&nbsp;
+          }
+          <button kendoButton class="sh-icon sh-text" [themeColor]="myButton.clear.themeColor" [svgIcon]="xIcon"
+                  style="width: 100px" [disabled]="myButton.clear.disable"
+                  (click)="MyButtonAction('clear')">{{ myButton.clear.text }}
+          </button>&nbsp;&nbsp;
+          <button kendoButton class="sh-icon sh-text" [themeColor]="myButton.delete.themeColor" [svgIcon]="trashIcon"
+                  style="width: 100px" [disabled]="myButton.delete.disable" (click)="MyButtonAction('delete')">Delete
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="grid-supplier " class="col-span-1 main-container sh-box">
+    <div class="p-3 sh-icon">
+      <kendo-grid
+        [data]="listSupplier"
+        style="height: 550px;"
+        [selectable]="{ enabled: true, mode: 'single' }"
+        kendoGridSelectBy="_id"
+        [selectedKeys]="selectedKeys"
+        [loading]="gridLoading"
+        (selectionChange)="onSelectionChange($event)"
+        (selectedKeysChange)="selectedKeys = $event">
+        <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="80"
+                           [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+          <ng-template kendoGridHeaderTemplate>
+            <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">ID</div>
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem>
+            @if(dataItem.type === 'Tbs') {
+              <div class="text-center font-grid-value  sh-text text-green-500">{{ dataItem.id }}</div>
+            }@else {
+            <div class="text-center font-grid-value  sh-text text-orange-500">{{ dataItem.id }}</div>
+            }
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="180"
+                           [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+          <ng-template kendoGridHeaderTemplate>
+            <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Nama Supplier</div>
+          </ng-template>
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <div class="text-center font-grid-value  sh-text">{{ dataItem.name }}</div>
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid>
+
+    </div>
+  </section>
+
+
+
+</div>
+
+

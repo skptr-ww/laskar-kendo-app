@@ -1,0 +1,482 @@
+<app-my-header [header]="'Curah Hujan App'" [optionstyle]="'green'"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+
+<!--<div *ngIf="showAddDailyCurahHujan" class="k-overlay"></div>-->
+
+<section id="company">
+  <div class="mt-20">
+    <div class="w-3xl mx-auto dark:bg-gray-700 border border-gray-500 rounded-xs p-2">
+      <div class="ft-inter text-2xl text-orange-500 dark:orange-green-500 text-center pb-3 sh-text w-full">UPDATE DATA
+        CURAH HUJAN
+      </div>
+      <div class="grid grid-cols-3 gap-4 mt-2 mb-2">
+        <div class="border-1 border-gray-500 text-green-500 bg-gray-700 rounded-sm pl-2 sh-text w-full sh-icon">
+          <div class="fquicksand-500 sh-icon">{{ myAppService.defCompany.comp_name }}</div>
+        </div>
+        <kendo-combobox [data]="myAppService.company.estate"
+                        [valuePrimitive]="true"
+                        [(ngModel)]="myAppService.defCompany.comp_est"
+                        valueField="value"
+                        textField="label"
+                        (valueChange)="InputValueChange($event, 'estate')"
+                        class="w-full fquicksand-500 sh-icon" [style]="{color: '#2dda2e'}">
+        </kendo-combobox>
+        <kendo-combobox [data]="myAppService.company.estate[myAppService.defCompany.indexEst].divisi"
+                        [valuePrimitive]="true"
+                        [(ngModel)]="myAppService.defCompany.divisi"
+                        valueField="value"
+                        textField="label"
+                        (valueChange)="InputValueChange($event, 'divisi')"
+                        class="w-full fquicksand-500 sh-icon" [style]="{color: '#2dda2e'}">
+        </kendo-combobox>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-4 mt-2 mb-2 p-2">
+    <section id="yearly" class="relative">
+      <div class="w-full dark:bg-gray-700 border border-gray-500 rounded-xs p-2" [style]="{height: '590px'}">
+        @if (showAddDailyCurahHujan || showYearlyChart || showMonthlyChart) {
+          <div class="k-modal-panel">
+            <div class="k-modal-panel-mask"></div>
+          </div>
+        }
+        <div class="ft-inter text-xl text-cyan-500 dark:orange-green-500 text-center pb-3 sh-text w-full">SUMMARY DATA
+          CURAH HUJAN
+        </div>
+        <div class="grid grid-cols-5 gap-4">
+          <div class="text-left">
+            <button kendoButton class="sh-icon" title="chart" (click)="showYearlyChart = true"
+                    [disabled]="selectedYearKeys.length === 0">
+              <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 15v4m6-6v6m6-4v4m6-6v6M3 11l6-5 6 5 5.5-5.5"/>
+              </svg>
+            </button>
+          </div>
+          <div class="col-span-3">
+            <div class="mx-auto border border-gray-500 sh-box k-rounded-sm text-orange" [style]="{width: '280px'}">
+              <div class="mx-aut ">
+                <div class="p-1 text-center">
+                  <div class="text-center sh-text text-sm">Selected Year :&nbsp;
+                    <span class="text-cyan-500">{{ myCurahService.currDate.date | date: 'yyyy' }}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button kendoButton class="sh-icon" title="print">
+              <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                      d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="mt-3">
+          <kendo-grid [data]="myCurahService.listYearCurahHujan" class="sh-box"
+                      [selectable]="{mode: 'single'}"
+                      [(selectedKeys)]="selectedYearKeys"
+                      (selectionChange)="GridSelectedChange($event, 'tahun')"
+                      [height]="485"
+                      kendoGridSelectBy>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Tahun</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.year }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Total Hari
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.total_count | number: '1.0-0' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Total Hujan
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.total_jumlah | number: '1.0-0' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid>
+        </div>
+      </div>
+    </section>
+    <section id="monthly" class="relative">
+      <div class="w-full dark:bg-gray-700 border border-gray-500 rounded-xs p-2" [style]="{height: '590px'}">
+        @if (showAddDailyCurahHujan || showMonthlyChart) {
+          <div class="k-modal-panel">
+            <div class="k-modal-panel-mask"></div>
+          </div>
+        }
+        <div class="relative pb-3 flex">
+          <div class="ft-inter text-xl text-cyan-500 dark:orange-green-500 text-center sh-text w-full">
+            MONTHLY DATA CURAH HUJAN
+          </div>
+        </div>
+        <div class="grid grid-cols-5 gap-4">
+          <div class="text-left">
+            <button kendoButton class="sh-icon" title="chart" (click)="showMonthlyChart = true"
+                    [disabled]="selectedMonthKeys.length === 0">
+              <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 15v4m6-6v6m6-4v4m6-6v6M3 11l6-5 6 5 5.5-5.5"/>
+              </svg>
+            </button>
+          </div>
+          <div class="col-span-3">
+            <div class="mx-auto border border-gray-500 sh-box k-rounded-sm text-orange" [style]="{width: '280px'}">
+              <div class="mx-aut ">
+                <div class="p-1 text-center">
+                  <div class="text-center sh-text text-sm">Selected Month :&nbsp;
+                    <span class="text-cyan-500">{{ myCurahService.currDate.date | date: 'MMMM yyy' }}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <button kendoButton class="sh-icon" title="print">
+              <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linejoin="round" stroke-width="2"
+                      d="M16.444 18H19a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.556M17 11V5a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6h10ZM7 15h10v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="mt-3">
+          <kendo-grid [data]="myCurahService.listMonthlyCurahHujan" class="sh-box"
+                      [selectable]="{mode: 'single'}"
+                      [loading]="isLoadingGrid.grid2"
+                      [(selectedKeys)]="selectedMonthKeys"
+                      (selectionChange)="GridSelectedChange($event, 'monthly')"
+                      [height]="485"
+                      kendoGridSelectBy>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="50"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#01579B', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Bln</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.month }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#01579B', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Bulan</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ FULL_MONTH_STR[dataItem.month] }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#01579B', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Total Hari
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.tot_count | number: '1.0-0' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#01579B', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Total Hujan
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.tot_jumlah | number: '1.0-0' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid>
+        </div>
+      </div>
+    </section>
+    <section id="daily" class="relative">
+      <div class="w-full dark:bg-gray-700 border border-gray-500 rounded-xs p-2 mx-auto" [style]="{height: '590px'}">
+        @if (showAddDailyCurahHujan && myButton.save.text == 'Save' || showMonthlyChart) {
+          <div class="k-modal-panel">
+            <div class="k-modal-panel-mask"></div>
+          </div>
+        }
+        <div class="ft-inter text-xl text-cyan-500 dark:orange-green-500 text-center pb-3 sh-text w-full">DAILY DATA
+          CURAH HUJAN
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <button kendoButton themeColor="info" size="small" (click)="OnAddCurahHujan()" class="sh-icon">
+<!--                  [disabled]="selectedDailyKeys.length == 0">-->
+            <div class="flex">
+              <div class="sh-icon">
+                <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"/>
+                </svg>
+              </div>
+              &nbsp;&nbsp;
+              <div class="sh-text">Add</div>
+            </div>
+          </button>
+          <button kendoButton themeColor="warning" size="small" [disabled]="selectedDailyKeys.length == 0"
+                  (click)="OnEditCurahHujan()" class="sh-icon">
+            <div class="flex">
+              <div class="sh-icon">
+                <svg class="w-5 h-5 text-gray-700 dark:text-600" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.779 17.779 4.36 19.918 6.5 13.5m4.279 4.279 8.364-8.643a3.027 3.027 0 0 0-2.14-5.165 3.03 3.03 0 0 0-2.14.886L6.5 13.5m4.279 4.279L6.499 13.5m2.14 2.14 6.213-6.504M12.75 7.04 17 11.28"/>
+                </svg>
+              </div>
+              &nbsp;&nbsp;
+              <div class="sh-text text-gray-700">Edit</div>
+            </div>
+          </button>
+          <button kendoButton themeColor="error" size="small" [disabled]="selectedDailyKeys.length == 0"
+                  (click)="OnRemoveCurahHujan()" class="sh-icon">
+            <div class="flex">
+              <div class="sh-icon">
+                <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                </svg>
+              </div>
+              &nbsp;&nbsp;
+              <div class="sh-text">Remove</div>
+            </div>
+          </button>
+        </div>
+        <div class="mt-3">
+          <kendo-grid [data]="listDailyCurahHujan"
+                      class="sh-box"
+                      [selectable]="{mode: 'single'}"
+                      [loading]="isLoadingGrid.grid3"
+                      [(selectedKeys)]="selectedDailyKeys"
+                      (selectionChange)="GridSelectedChange($event, 'daily')"
+                      [height]="485"
+                      kendoGridSelectBy>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">NO</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ rowIndex + 1 }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Tanggal</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.date | date: 'dd' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}"> mm</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.jumlah| number: '1.0-0' }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="100"
+                               [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Note</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="text-center font-grid-value  sh-text">{{ dataItem.note }}</div>
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+@if (showYearlyChart) {
+  <app-curah-hujan-yearly-chart (close)="showYearlyChart = false"
+                                [database]="myAppService.databases.curah_hujan"></app-curah-hujan-yearly-chart>
+}
+
+@if(showMonthlyChart) {
+  <app-curah-hujan-monthly-chart (close)="showMonthlyChart = false"></app-curah-hujan-monthly-chart>
+}
+
+@if (showAddDailyCurahHujan) {
+  <kendo-window
+    (close)="showAddDailyCurahHujan = false"
+    [width]="500"
+    [height]="320">
+    <kendo-window-titlebar>
+      <div class="">
+        <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+             width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 5v14m-8-7h2m0 0h2m-2 0v2m0-2v-2m12 1h-6m6 4h-6M4 19h16c.5523 0 1-.4477 1-1V6c0-.55228-.4477-1-1-1H4c-.55228 0-1 .44772-1 1v12c0 .5523.44772 1 1 1Z"/>
+        </svg>
+
+      </div>&nbsp;&nbsp;
+      <div class="text-orange-500 font-grid-header sh-text">
+        {{ headerUpdate }}
+      </div>
+
+      <div class="ml-auto">
+        <button kendoWindowMinimizeAction themeColor="success"></button>
+        <button kendoWindowRestoreAction></button>
+        <button kendoWindowCloseAction themeColor="error" (click)="toggleWindow('close', true)"></button>
+      </div>
+    </kendo-window-titlebar>
+    <div class="mt-3 grid grid-cols-3 gap-4" [formGroup]="dailyCurahHujanForm">
+      <div class="fquicksand-400 text-right mt-2 sh-text text-green-500">Tanggal</div>
+      <div class="col-span-2 w- z-50">
+        <!--        <kendo-datepicker [min]="minDate" [max]="maxDate" format="dd" class="w-full" [(ngModel)]="dailyDataUpdate.date">-->
+        <kendo-datepicker format="dd MMM yyyy" class="w-full sh-icon" formControlName="date"
+                          (valueChange)="OnChangeDate($event)">
+        </kendo-datepicker>
+      </div>
+      <div class="fquicksand-400 text-right mt-2 sh-text text-green-500">Jumlah (mm)</div>
+      <div class="col-span-2 w-20">
+        <kendo-numerictextbox class="sh-icon" [style]="{width: '120px'}"
+                              formControlName="jumlah"></kendo-numerictextbox>
+      </div>
+      <div class="fquicksand-400 text-right mt-2 sh-text text-green-500">Keterangan</div>
+      <div class="col-span-2 w-full">
+        <kendo-textarea formControlName="note" class="sh-icon"></kendo-textarea>
+      </div>
+    </div>
+    <div class="mt-8">
+          <kendo-dialog-actions [layout]="actionsLayout">
+            <button kendoButton (click)="OnDialogSubmit()" [themeColor]="myButton.save.themeColor" [disabled]="!dailyCurahHujanForm.valid">
+              <div class="flex">
+                <div class="sh-icon">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                       width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"/>
+                  </svg>
+                </div>
+                &nbsp;&nbsp;
+                <div class="sh-text">{{myButton.save.text}}</div>
+              </div>
+            </button>
+            <button kendoButton themeColor="error" (click)="OnDialogClose()" class="sh-text">
+              <div class="flex">
+                <div class="sh-icon">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>
+                  </svg>
+                </div>
+                &nbsp;&nbsp;
+                <div class="sh-text">
+                  Cancel
+                </div>
+              </div>
+            </button>
+          </kendo-dialog-actions>
+
+    </div>
+
+
+  </kendo-window>
+}
+
+<!-- DIALOG ADD/EDIT DAILY CURAH HUJAN-->
+<!-- ------------------------------- -->
+
+<!--@if(showAddDailyCurahHujan) {-->
+<!--  <kendo-dialog-->
+<!--    (close)="OnDialogClose()"-->
+<!--    width="500px">-->
+<!--    <kendo-dialog-titlebar>-->
+<!--      <div class="flex">-->
+<!--        <div>-->
+<!--          <svg class="w-6 h-6` text-orange-500 dark:orange-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"-->
+<!--               width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                  d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"/>-->
+<!--          </svg>-->
+<!--        </div>-->
+<!--        &nbsp;&nbsp;-->
+<!--        <div class="text-green-500 sh-text fquicksand-300 text-xl">Add Data</div>-->
+<!--      </div>-->
+<!--    </kendo-dialog-titlebar>-->
+<!--    <div class="mt-3 grid grid-cols-3 gap-4" [formGroup]="dailyCurahHujanForm">-->
+<!--      <div class="fquicksand-300 text-right mt-2">Tanggal</div>-->
+<!--      <div class="col-span-2 w- z-50">-->
+<!--        &lt;!&ndash;        <kendo-datepicker [min]="minDate" [max]="maxDate" format="dd" class="w-full" [(ngModel)]="dailyDataUpdate.date">&ndash;&gt;-->
+<!--        <kendo-datepicker format="dd MMM yyyy" class="w-full" formControlName="date" (valueChange)="OnChangeDate($event)">-->
+<!--        </kendo-datepicker>-->
+<!--      </div>-->
+<!--      <div class="fquicksand-300 text-right mt-2">Jumlah (mm)</div>-->
+<!--      <div class="col-span-2 w-20">-->
+<!--        <kendo-numerictextbox [style]="{width: '120px'}" formControlName="jumlah"></kendo-numerictextbox>-->
+<!--      </div>-->
+<!--      <div class="fquicksand-300 text-right mt-2">Keterangan</div>-->
+<!--      <div class="col-span-2 w-full">-->
+<!--        <kendo-textarea formControlName="note"></kendo-textarea>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--    <kendo-dialog-actions [layout]="actionsLayout">-->
+<!--      <button kendoButton (click)="OnDialogSubmit()" [themeColor]="myButton.save.themeColor" [disabled]="!dailyCurahHujanForm.valid">-->
+<!--        <div class="flex">-->
+<!--          <div class="sh-icon">-->
+<!--            <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"-->
+<!--                 width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                    d="M14 17h6m-3 3v-6M4.857 4h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 9.143V4.857C4 4.384 4.384 4 4.857 4Zm10 0h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857h-4.286A.857.857 0 0 1 14 9.143V4.857c0-.473.384-.857.857-.857Zm-10 10h4.286c.473 0 .857.384.857.857v4.286a.857.857 0 0 1-.857.857H4.857A.857.857 0 0 1 4 19.143v-4.286c0-.473.384-.857.857-.857Z"/>-->
+<!--            </svg>-->
+<!--          </div>-->
+<!--          &nbsp;&nbsp;-->
+<!--          <div class="sh-text">{{myButton.save.text}}</div>-->
+<!--        </div>-->
+<!--      </button>-->
+<!--      <button kendoButton themeColor="error" (click)="OnDialogClose()" class="sh-text">-->
+<!--        <div class="flex">-->
+<!--          <div class="sh-icon">-->
+<!--            <svg class="w-5 h-5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"/>-->
+<!--            </svg>-->
+<!--          </div>-->
+<!--          &nbsp;&nbsp;-->
+<!--          <div class="sh-text">-->
+<!--            Cancel-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </button>-->
+<!--    </kendo-dialog-actions>-->
+<!--  </kendo-dialog>-->
+<!--}-->

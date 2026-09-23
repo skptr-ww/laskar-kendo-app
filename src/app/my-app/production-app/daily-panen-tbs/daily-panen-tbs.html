@@ -1,0 +1,53 @@
+<app-my-header [header]="'Update Daily Panen'" [optionstyle]="'green'" [showIcon]="false"></app-my-header>
+@if(myProdService.isLoading) {
+  <div class="fixed inset-0 bg-gray-700 z-50 flex items-center justify-center loading-overlay">
+    <span class="loader-1"></span>
+  </div>
+}
+
+<section id="main-container"  class="mt-16 p-3 grid grid-cols-9 gap-4">
+  <section id="grid-1" class="col-span-2">
+    <div class="mt-5 summary-grid mx-auto sh-box border-1 border-gray-600 rounded bg-gray-800 p-2">
+      <div class="ft-header-monserrat-16 text-center text-orange-500  col-span-3">Summary Daily Panen</div>
+      <div class="ft-header-monserrat-16 text-center text-blue-500  col-span-3">{{ myAppService.company.estate[myProdService.defCompany.indexEst].divisi[myProdService.defCompany.indexDiv].label }}</div>
+      <div class="flex justify-center mt-2">
+        <kendo-svgicon [icon]="icon.prev" size="xxlarge" class="cursor-pointer sh-icon" title="previous month"
+                       (click)="InputValueChange( 'prev','prev')"></kendo-svgicon>&nbsp;&nbsp;
+        <button kendoButton [svgIcon]="icon.refresh" [class.k-spin]="isLoadingGrid1" title="refresh"
+                (click)="InputValueChange('refresh-daily-panen', 'refresh-daily-panen')"></button>&nbsp;&nbsp;
+        <kendo-datepicker [(ngModel)]="myProdService.currDate.date" [format]="'MMM yyyy'"
+                          activeView="year"
+                          bottomView="year"
+                          [max]="myAppService.maxDate"
+                          (valueChange)="InputValueChange($event, 'monthly')"
+                          class="ft-monserrat-14 sh-text sh-icon" [style]="{color: '#ff6900', 'width': '150px'}">
+        </kendo-datepicker>
+        <kendo-svgicon [icon]="icon.next" size="xxlarge" class="cursor-pointer sh-icon" title="next month"
+                       (click)="InputValueChange( 'next','next')"></kendo-svgicon>
+      </div>
+      <!--      Table Grid List Daily Panen TBS-->
+      <app-grid-list-daily-panen
+        [isLoadingGrid3]="isLoadingGrid1"
+        [listData]="listDailyPanen"
+        [selectedMonthlyKeys]="selectedMonthlyKeys"
+        [heightGrid]="heightGrid1"
+        (valueChange)="ValueChange($event)">
+      </app-grid-list-daily-panen>
+    </div>
+  </section>
+  <section id="form-1" class="col-span-7">
+    <app-daily-panen-tbs-form
+      [company]="myAppService.company"
+      (valueChange)="ValueChange($event)">
+    </app-daily-panen-tbs-form>
+    <div class="grid grid-cols-2 gap-2">
+      <app-grid-daily-panen
+        [data]="dailyPanen"
+        (valueChange)="ValueChange($event)"
+        [selectedTable2Keys]="selectedTable2Keys"
+        [heightGrid2]="heightGrid2"
+        [isLoadingGrid2]="isLoadingGrid2">
+      </app-grid-daily-panen>
+    </div>
+  </section>
+</section>

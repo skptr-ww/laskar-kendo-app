@@ -1,0 +1,27 @@
+<section class="na-container" role="alert" aria-live="assertive">
+  <div class="na-card">
+    <img
+      class="na-image"
+      src="/not-allowed-angry.svg"
+      alt="Ikon wajah marah"
+      width="160"
+      height="160"
+      loading="eager"
+      decoding="async"
+    />
+
+    <h1 class="na-title">Akses Ditolak</h1>
+    <p class="na-subtitle">Halaman Tidak Diizinkan (Strict)</p>
+
+    <p class="na-message">
+      Maaf, Anda tidak memiliki izin untuk mengakses halaman ini. Jika Anda merasa ini
+      sebuah kesalahan, silakan hubungi admin atau coba masuk kembali dengan akun yang benar.
+    </p>
+
+    <div class="na-actions">
+      <button class="na-btn" type="button" (click)="onClickKembali()" aria-label="Kembali ke halaman sebelumnya">Kembali</button>
+<!--      <a class="na-btn primary" routerLink="/login" aria-label="Kembali ke halaman masuk">Masuk Lagi</a>-->
+<!--      <a class="na-btn" routerLink="/home" aria-label="Kembali ke beranda">Ke Beranda</a>-->
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<app-my-header [header]="'Update Data Produksi PKS'" [optionstyle]="'orange'"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>
+
+
+<div class="mt-20 mx-auto">
+  <div class="flex justify-center">
+    <div class="flex ft-header-monserrat-18 text-orange-500 sh-text">Tanggal Proses</div>
+    <div class="flex ml-5">
+      <kendo-datepicker [(ngModel)]="currDate.date" [format]="'dd MMM yyyy'"
+                        [max]="myAppService.maxDate"
+                        (valueChange)="InputValueChange($event, 'monthly')"
+                        class="ft-monserrat-14 sh-text sh-icon" [style]="{color: '#ff6900', 'width': '150px'}">
+      </kendo-datepicker>
+    </div>
+  </div>
+</div>
+
+<section id="main-form" class="mt-10 p-2">
+  <kendo-expansionpanel [style]="{'background-color': '#37474F'}" [(expanded)]="isExpanded1">
+    <ng-template kendoExpansionPanelTitleDirective>
+      <div class=" text-xl text-orange-500 sh-text fmontserrat-500">Input / Update Data Olah PKS&nbsp;&nbsp; <span class="text-blue-300 fmontserrat-500 sh-text">{{currDate.date || currDate.date | date: 'dd MMM yyyy'}}</span></div>
+    </ng-template>
+    <div class="p-3 grid xl:grid-cols-3 lg:grid-cols-3 md:grid-cols-1 sm:grid-cols-1 gap-3">
+      <div>
+        <app-pks-olah-component></app-pks-olah-component>
+      </div>
+      <div>
+        <app-cpo-olah-component></app-cpo-olah-component>
+      </div>
+      <div>
+        <app-pk-olah-component></app-pk-olah-component>
+        <section id="button-action" class="mt-10">
+          <div class="flex justify-center">
+            <div class="border-1 rounded-sm p-3 border-gray-300 w-96 bg-gray-600 sh-icon">
+              <div class="flex justify-center">
+                <button type="button" kendoButton themeColor="success" style="width: 100px" [svgIcon]="icon.save" (click)="MyButtonAction('save')" [disabled]="!myProdPksService.frmProdPksOlah.valid">{{myButton.save.text}}</button>&nbsp;&nbsp;
+                <button type="button" kendoButton themeColor="warning" style="width: 100px" [svgIcon]="icon.clear" (click)="MyButtonAction('cancel')" [disabled]="myButton.save.text === 'Update'">{{myButton.clear.text}}</button>&nbsp;&nbsp;
+                <button type="button" kendoButton themeColor="primary" style="width: 100px" [svgIcon]="icon.delete" (click)="MyButtonAction('delete')" [disabled]="myButton.delete.disable">{{myButton.delete.text}}</button>
+                <!--            &nbsp;&nbsp;<button type="button" kendoButton themeColor="tertiary" style="width: 100px" [svgIcon]="icon.delete" (click)="MyButtonAction('cek')" >{{myButton.delete.text}}</button>-->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </kendo-expansionpanel>
+  <kendo-expansionpanel title="" class="mt-5" [style]="{'background-color': '#37474F'}" [(expanded)]="isExpanded2">
+    <ng-template kendoExpansionPanelTitleDirective>
+      <div class="text-xl text-fg-yellow sh-text fmontserrat-500">List Produksi PKS</div>
+    </ng-template>
+    <app-list-proses-olah-comopnent
+      [currDate]="currDate"
+      [user]="myAppService.myUsers.nick_name"
+      [isRefresh]="isRefresh"
+      (isUpdate)="InputValueChange($event, 'update')">
+    </app-list-proses-olah-comopnent>
+  </kendo-expansionpanel>
+
+</section>

@@ -1,0 +1,188 @@
+<div>
+  <button type="button" (click)="ClickButton()"
+          class="sh-icon fixed top-4 left-4 z-50 text-gray-500 bg-gray-200 hover:bg-gray-100 focus:ring-4 focus:outline-none
+            focus:ring-gray-200 rounded-lg text-sm p-2.5 inline-flex items-center dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600 hover cursor-pointer">
+    <!--      <span class="sr-only">Open main menu</span>-->
+    <svg [ngClass]="iconStyle">
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5"/>
+    </svg>
+  </button>
+
+</div>
+
+
+<section class="dash-container lg:max-w-7xl lg:mx-auto">
+  <header class="dash-header">
+    <div class="sh-text ft-header-monserrat-24 text-center text-orange-500">Laskar To Day</div>
+    <div class="flex text-center justify-center mt-4">
+      <kendo-svgicon [icon]="icon.prev" size="xxlarge" class="cursor-pointer sh-icon" title="previous date"
+                     (click)="InputValueChange( 'prev')"></kendo-svgicon>&nbsp;&nbsp;
+      <div class="flex flex-col gap-0 justify-center items-center minus-top cursor-pointer" kendoTooltip title="refresh to day" (click)="InputValueChange('today')">
+        <div class="sh-text ft-monserrat-18 text-gray-300">{{currDate.date | date: 'dd MMM yyy'}}</div>
+        <div class="sh-text ft-monserrat-18 text-green-500">{{currDate.today.date | date: 'HH : mm'}}</div>
+      </div>
+      &nbsp;&nbsp;<kendo-svgicon [icon]="icon.next" size="xxlarge" class="cursor-pointer sh-icon" title="next date"
+                     (click)="InputValueChange( 'next')"></kendo-svgicon>
+    </div>
+  </header>
+
+  <section id="tbs-delivery">
+    <div class="text-center text-blue-500 fmontserrat-500 text-3xl mobile-potrait" title="TBS hari ini" kendoTooltip>
+      {{summaryData.thisDate.tot_brt_nto | number:'1.0-0'}} Kg
+    </div>
+    <div class="text-center  text-orange-500 fmontserrat-500 text-3xl mobile-potrait" title="Total TBS sampai tgl hari ini" kendoTooltip>
+      {{summaryData.total_brt_nto2 | number:'1.0-0'}} Kg
+    </div>
+  </section>
+
+
+  <section id="proses-olah">
+    <div class="mobile-potrait grid grid-cols-2 gap-6  cursor-pointer" (click)="InputValueChange('pks-proses', 'cpo')">
+      <section id="rendemen-cpo" class="justify-self-end  mt-4 mb-4">
+        <div class="p-2 border-1 rounded-sm border-gray-500 bg-gray-700 sh-icon">
+          <div class=" border-gray-500 text-center text-orange-500 fmontserrat-500 mobile-potrait kpi-value sh-text">CPO</div>
+          <div class="border-b-1 border-gray-500 mb-1 text-center text-orange-500 fmontserrat-500 mobile-potrait kpi-value sh-text pb-1" [title]="cpoStockDelivery.note" kendoTooltip>
+            {{cpoStockDelivery.today | number: '1.0-0'}}&nbsp;Kg
+          </div>
+          <div class="text-center text-blue-500 fmontserrat-500 kpi-value mobile-potrait  lg:w-50 md:w-50 sm:w-30 sh-text" [title]="cpoProduksi.note" kendoTooltip>
+            {{cpoProduksi.today | number:'1.2-2'}} %
+          </div>
+          <div class="text-center  text-orange-500 fmontserrat-500 kpi-value mobile-potrait lg:w-50 md:w-50 sm:w-30 sh-text" title="Rendeman rata rata sampai hari ini" kendoTooltip>
+            {{cpoProduksi.toDate | number:'1.2-2'}} %
+          </div>
+        </div>
+      </section>
+      <section id="rendemen-pk" class="justify-self-start  mt-4 mb-4 cursor-pointer">
+        <div class="p-2 border-1 rounded-sm border-gray-500 bg-gray-700 sh-icon">
+          <div class=" text-center text-green-500 fmontserrat-500 mobile-potrait kpi-value sh-text">PK</div>
+          <div class="border-b-1 border-gray-500 mb-1 text-center text-green-500 fmontserrat-500 mobile-potrait kpi-value sh-text pb-1" [title]="pkStockDelivery.note" kendoTooltip >
+            {{pkStockDelivery.today | number: '1.0-0'}}&nbsp;&nbsp;Kg
+          </div>
+          <div class="text-center text-blue-500 fmontserrat-500 kpi-value mobile-potrait lg:w-50 md:w-50 sm:w-30 sh-text" [title]="pkProduksi.note" kendoTooltip>
+            {{pkProduksi.today | number:'1.2-2'}} %
+          </div>
+          <div class="text-center  text-orange-500 fmontserrat-500 kpi-value mobile-potrait lg:w-50 md:w-50 sm:w-30 sh-text" title="Rendeman rata rata sampai hari ini" kendoTooltip>
+            {{pkProduksi.toDate | number:'1.2-2'}} %
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="grid lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-2 gap-4 grid-cols-2 mb-5 mt-2">
+    <div class="kpi-card cursor-pointer" (click)="OnClickDivisi('gms')">
+      <div class="border-b-1 border-gray-500 mb-1 text-center">
+        <div class="kpi-value text-green-600 fmontserrat-500 text-shadow-2xs sh-text">Inti Satu</div>
+      </div>
+      <div class="kpi-value fmontserrat-500 text-blue-600 shadow-2xs text-center text-shadow-2xs sh-text">{{ dataInti.gms.thisDate.tot_brt_nto | number:'1.0-0' }} Kg</div>
+      <div class="kpi-value fmontserrat-500 text-orange-500 text-center text-shadow-2xs sh-text">{{ dataInti.gms.total_brt_nto2 | number:'1.0-0' }} Kg</div>
+      @if(dataInti.gms.avg_sort_pr >= 5 ) {
+        <div class="kpi-foot text-center text-shadow-2xs sh-text"><span class="text-red-500 text-shadow-2xs sh-text">{{ dataInti.gms.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }@else {
+        <div class="kpi-foot text-center text-shadow-2xs"><span class="sh-text" [class.pos]="tbsDelta >= 0" [class.neg]="tbsDelta < 0">{{ dataInti.gms.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }
+    </div>
+    <div class="kpi-card cursor-pointer" (click)="OnClickDivisi('gmd')">
+      <div class="border-b-1 border-gray-500 mb-1 text-center">
+        <div class="kpi-value text-green-600 fmontserrat-500 text-shadow-2xs sh-text">Inti Dua</div>
+      </div>
+      <div class="kpi-value fmontserrat-700 text-blue-600 shadow-2xs text-center text-shadow-2xs sh-text">{{ dataInti.gmd.thisDate.tot_brt_nto | number:'1.0-0' }} Kg</div>
+      <div class="kpi-value fmontserrat-500 text-orange-500 text-center text-shadow-2xs sh-text">{{ dataInti.gmd.total_brt_nto2 | number:'1.0-0' }} Kg</div>
+      @if(dataInti.gmd.avg_sort_pr >= 5 ) {
+        <div class="kpi-foot text-center text-shadow-2xs"><span class="text-red-500 text-shadow-2xs sh-text">{{ dataInti.gmd.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }@else {
+        <div class="kpi-foot text-center text-shadow-2xs"><span class="sh-text" [class.pos]="tbsDelta >= 0" [class.neg]="tbsDelta < 0">{{ dataInti.gmd.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }
+    </div>
+    <div class="kpi-card cursor-pointer" (click)="OnClickDivisi('gmt')">
+      <div class="border-b-1 border-gray-500 mb-1 text-center">
+        <div class="kpi-value text-green-600 fmontserrat-500 text-shadow-2xs sh-text">Inti Tiga</div>
+      </div>
+      <div class="kpi-value fmontserrat-700 text-blue-600 shadow-2xs text-center text-shadow-2xs sh-text">{{ dataInti.gmt.thisDate.tot_brt_nto | number:'1.0-0' }} Kg</div>
+      <div class="kpi-value fmontserrat-500 text-orange-500 text-center text-shadow-2xs sh-text">{{ dataInti.gmt.total_brt_nto2 | number:'1.0-0' }} Kg</div>
+      @if(dataInti.gmt.avg_sort_pr >= 5 ) {
+        <div class="kpi-foot text-center text-shadow-2xs sh-text"><span class="text-red-500 text-shadow-2xs">{{ dataInti.gmt.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }@else {
+        <div class="kpi-foot text-center text-shadow-2xs sh-text"><span [class.pos]="tbsDelta >= 0" [class.neg]="tbsDelta < 0">{{ dataInti.gmt.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }
+    </div>
+    <div class="kpi-card cursor-pointer" (click)="OnClickDivisi('phk3')">
+      <div class="border-b-1 border-gray-500 mb-1 text-center">
+        <div class="kpi-value text-green-600 fmontserrat-500 text-shadow-2xs sh-text">Pihak Ke Tiga</div>
+      </div>
+      <div class="kpi-value fmontserrat-700 text-blue-600 shadow-2xs text-center text-shadow-2xs sh-text">{{ dataInti.phk3.thisDate.tot_brt_nto | number:'1.0-0' }} Kg</div>
+      <div class="kpi-value fmontserrat-500 text-orange-500 text-center text-shadow-2xs sh-text">{{ dataInti.phk3.total_brt_nto2 | number:'1.0-0' }} Kg</div>
+      @if(dataInti.phk3.avg_sort_pr >= 5 ) {
+        <div class="kpi-foot text-center text-shadow-2xs"><span class="text-red-500 text-shadow-2xs sh-text">{{ dataInti.phk3.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }@else {
+        <div class="kpi-foot text-center text-shadow-2xs sh-text"><span [class.pos]="tbsDelta >= 0" [class.neg]="tbsDelta < 0">{{ dataInti.phk3.avg_sort_pr | number:'1.1-1' }}%</span></div>
+      }
+    </div>
+  </div>
+  <div class="mt-4">
+
+  </div>
+</section>
+
+<section id="grid-divisi">
+<!--  <div class="text-2xl text-orange-500">{{xwidth}}</div>-->
+  <div class="grid xl:grid-cols-2 lg:grid-cols-2 md:grid-cols-1 sm:grid-cols-1 lg:gap-2 md:gap-2 sm:gap-2 lg:p-1 md:p-1">
+    <div class=" flex lg:justify-end md:justify-end sm:justify-center sm:mb-4 md:mb-4">
+      <div class="xl:w-[85%] lg:w-[100%] md:w-[100%] sm:w-full bg-gray-700 rounded-sm xl:p-4 lg:p-4 md:p-2 sm:p-1 ">
+        <app-monthly-tbs-by-year
+          [user_akses]="myAppService.myUsers.nick_name"
+          [currDate]="this.currDate"
+          (onChange)="OnChangeGridData($event)">
+        </app-monthly-tbs-by-year>
+      </div>
+    </div>
+
+    <div class=" flex lg:justify-start md:justify-start sm:justify-center sm:mb-4 md:mb-4">
+      <div class="xl:w-[85%] lg:w-[100%] md:w-[100%] sm:w-full bg-gray-700 rounded-sm xl:p-4 lg:p-4 md:p-2 sm:p-1">
+        <div class="text-center text-orange-600 fmontserrat-400 ft-monserrat-16 sh-text mb-2">DAILY DELIVERY
+          TBS&nbsp;
+          <span class="text-yellow-500">{{SHORT_MONTH_STR[currDate.month]}}</span>&nbsp;
+          <span class="text-green-500">{{ myDashService.currDate.year }}</span>
+        </div>
+        <app-daily-tbs-by-month-year
+          [myTabSelection]="myTabSelection"
+          [currDate]="this.currDate"
+          [user_akses]="myAppService.myUsers.nick_name">
+        </app-daily-tbs-by-month-year>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if(isProsesPksOlahOpen) {
+  <kendo-window (close)="InputValueChange('pks-proses')" [state]="'maximized'" title="List Of PKS Olah">
+    <kendo-window-titlebar>
+          <span class="text-orange-500 xl:text-2xl lg:text-2xl md:text-2xl sm:text-sm sh-text">Data PKS Olah&nbsp;&nbsp;</span>
+          <span class="text-green-500 xl:text-2xl lg:text-2xl md:text-2xl sm:text-sm sh-text">{{currDate.date | date: 'MMM yyyy'}}</span>
+
+      <div class="ml-auto">
+        <button kendoWindowMaximizeAction themeColor="success"></button>
+        <button kendoWindowRestoreAction></button>
+        <button kendoWindowCloseAction themeColor="error"></button>
+      </div>
+    </kendo-window-titlebar>
+    <div class="">
+      <app-pks-proses-olah-comopnent [user]="myAppService.myUsers.nick_name" (close)="InputValueChange('pks-proses')"></app-pks-proses-olah-comopnent>
+    </div>
+  </kendo-window>
+}
+
+<!--@if(showModalOverlay){-->
+<!--  <div class="modal-overlay-wrapper">-->
+<!--    <div class="overlay-backdrop">-->
+<!--      <div class="modal-container">-->
+<!--        <app-print-monthly-tbs-by-year [currDate]="currDate" (onClose)="CloseModalOverlay()" [data]="dataSummary"></app-print-monthly-tbs-by-year>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--}-->

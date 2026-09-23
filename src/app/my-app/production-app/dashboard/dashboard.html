@@ -1,0 +1,360 @@
+<section class="main-container">
+  <div class="mt-3 text-center text-orange ft-header-monserrat-18">GUNUNG MAKMUR TODAY</div>
+  <div class="flex justify-center items-center">
+    <button kendoButton [svgIcon]="chevLeft" themeColor="warning" class="text-large" title="previous month" kendoTooltip
+            (click)="PrevDate()"></button>&nbsp;&nbsp;
+    <div
+      class="text-center text-orange ft-header-monserrat-18">{{ myProdService.currDate.date | date: 'dd MMM yyyy' }}
+    </div>&nbsp;&nbsp;
+    @if (isNextDisabled) {
+      <button kendoButton [svgIcon]="chevRight" themeColor="primary" class="text-large" title="Next month" kendoTooltip
+              (click)="NextDate()" [disabled]="true"></button>
+    } @else {
+      <button kendoButton [svgIcon]="chevRight" themeColor="warning" class="text-large" title="Next month" kendoTooltip
+              (click)="NextDate()"></button>
+    }
+  </div>
+  <section id="main-section">
+    <div class="mt-5 p-2 w-full">
+      <div class="grid xl:grid-cols-3 lg:cols-2 sm:grid-cols-1 md:grid-cols-2 gap-3">
+        <section id="gms" class="bg-gray-600 rounded-t-lg p-1">
+          <div class="mt-3 mb-2">
+            <div class="text-center">
+              <span class="text-green-500 sh-text ft-monserrat-16">DIVISI GUNUNG MAKMUR&nbsp;</span>
+              <span class="text-orange-500 sh-text ft-monserrat-16">SATU</span>
+            </div>
+          </div>
+          <kendo-tabstrip (tabSelect)="TabSelected($event, 'gms')" class="sh-icon">
+            <kendo-tabstrip-tab [selected]="myTabSelectiongms[0].isSelected" [title]="myTabSelectiongms[0].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongms[0].isSelected) {
+                  <svg class="lg:w-6 lg:h-6 w-4 h-4 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs">{{ myTabSelectiongms[0].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span
+                    class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs text-gray-500 hover:text-gray-400">{{ myTabSelectiongms[0].title }}</span>
+                }
+              </ng-template>
+              <!-----------------  gms Monthly Delivery         -->
+              <ng-template kendoTabContent>
+                <app-grid-monthly-delivery-tbs [data]="monthlyDelivery.gms"
+                                               [isLoadingGrid1]="isLoadingGrid1"></app-grid-monthly-delivery-tbs>
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongms[1].isSelected" [title]="myTabSelectiongms[1].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongms[1].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs">{{ myTabSelectiongms[1].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span
+                    class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs text-gray-500 hover:text-gray-400">{{ myTabSelectiongms[1].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <!-----------------  gms Daily Delivery         -->
+                <app-grid-daily-delivery-tbs [data]="dailyDeliveryTbs.gms" [currDate]="myProdService.currDate"
+                                             [isLoadingGrid2]="isLoadingGrid2"></app-grid-daily-delivery-tbs>
+
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongms[2].isSelected" [title]="myTabSelectiongms[2].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongms[2].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs">{{ myTabSelectiongms[2].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="fmontserrat-400 xlg:text-sm lg:text-sm md:text-sm sm:text-xs text-gray-500 hover:text-gray-400">{{ myTabSelectiongms[2].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <!-----------------  gms Daily Panen Kebun  --------------->
+                <app-grid-list-daily-panen [listData]="dailyPanenByMonthYear.gms"
+                                           [isLoadingGrid3]="isLoadingGrid3"></app-grid-list-daily-panen>
+              </ng-template>
+            </kendo-tabstrip-tab>
+          </kendo-tabstrip>
+        </section>
+        <section id="gmd" class="bg-gray-600 rounded-t-lg p-1">
+          <div class="mt-3 mb-2">
+            <div class="text-center">
+              <span class="text-green-500 sh-text ft-monserrat-16">DIVISI GUNUNG MAKMUR&nbsp;</span>
+              <span class="text-orange-500 sh-text ft-monserrat-16">DUA</span>
+            </div>
+          </div>
+          <kendo-tabstrip (tabSelect)="TabSelected($event, 'gmd')">
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmd[0].isSelected" [title]="myTabSelectiongmd[0].title" ]>
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmd[0].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8H9m4-8V6c0-.26522-.1054-.51957-.2929-.70711C12.5196 5.10536 12.2652 5 12 5H4c-.26522 0-.51957.10536-.70711.29289C3.10536 5.48043 3 5.73478 3 6v9h2m14 0h2v-4m0 0h-5M8 8.66669V10l1.5 1.5m10 5c0 1.3807-1.1193 2.5-2.5 2.5s-2.5-1.1193-2.5-2.5S15.6193 14 17 14s2.5 1.1193 2.5 2.5Zm-10 0C9.5 17.8807 8.38071 19 7 19s-2.5-1.1193-2.5-2.5S5.61929 14 7 14s2.5 1.1193 2.5 2.5Z"/>
+                  </svg>
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmd[0].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8H9m4-8V6c0-.26522-.1054-.51957-.2929-.70711C12.5196 5.10536 12.2652 5 12 5H4c-.26522 0-.51957.10536-.70711.29289C3.10536 5.48043 3 5.73478 3 6v9h2m14 0h2v-4m0 0h-5M8 8.66669V10l1.5 1.5m10 5c0 1.3807-1.1193 2.5-2.5 2.5s-2.5-1.1193-2.5-2.5S15.6193 14 17 14s2.5 1.1193 2.5 2.5Zm-10 0C9.5 17.8807 8.38071 19 7 19s-2.5-1.1193-2.5-2.5S5.61929 14 7 14s2.5 1.1193 2.5 2.5Z"/>
+                  </svg>
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongmd[0].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <!-----------------  gmd Monthly Delivery         -->
+                <app-grid-monthly-delivery-tbs [data]="monthlyDelivery.gmd"
+                                               [isLoadingGrid1]="isLoadingGrid1"></app-grid-monthly-delivery-tbs>
+
+
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmd[1].isSelected" [title]="myTabSelectiongmd[1].title" ]>
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmd[1].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmd[1].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <!-----------------  gmd Daily Delivery         -->
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongmd[1].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <app-grid-daily-delivery-tbs [data]="dailyDeliveryTbs.gmd"
+                                             [isLoadingGrid2]="isLoadingGrid2"></app-grid-daily-delivery-tbs>
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmd[2].isSelected" [title]="myTabSelectiongmd[2].title" ]>
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmd[2].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmd[2].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongmd[2].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <!-----------------  gmd Daily Panen Kebun         -->
+                <app-grid-list-daily-panen [listData]="dailyPanenByMonthYear.gmd"
+                                           [isLoadingGrid3]="isLoadingGrid3"></app-grid-list-daily-panen>
+              </ng-template>
+            </kendo-tabstrip-tab>
+          </kendo-tabstrip>
+        </section>
+        <section id="gmt" class="bg-gray-600 rounded-t-lg p-1">
+          <div class="mt-3 mb-2">
+            <div class="text-center">
+              <span class="text-green-500 sh-text ft-monserrat-16">DIVISI GUNUNG MAKMUR&nbsp;</span>
+              <span class="text-orange-500 sh-text ft-monserrat-16">TIGA</span>
+            </div>
+          </div>
+          <kendo-tabstrip (tabSelect)="TabSelected($event, 'gmt')">
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmt[0].isSelected" [title]="myTabSelectiongmt[0].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmt[0].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmt[0].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400 ">{{ myTabSelectiongmt[0].title }}</span>
+                }
+              </ng-template>
+              <ng-template kendoTabContent>
+                <!-----------------  gmt Monthly Delivery         -->
+                <app-grid-monthly-delivery-tbs [data]="monthlyDelivery.gmt"
+                                               [isLoadingGrid1]="isLoadingGrid1"></app-grid-monthly-delivery-tbs>
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmt[1].isSelected" [title]="myTabSelectiongmt[1].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmt[1].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmt[1].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongmt[1].title }}</span>
+                }
+              </ng-template>
+              <!-----------------  gmt Daily Delivery         -->
+              <ng-template kendoTabContent>
+                <app-grid-daily-delivery-tbs [data]="dailyDeliveryTbs.gmt"
+                                             [isLoadingGrid2]="isLoadingGrid2"></app-grid-daily-delivery-tbs>
+              </ng-template>
+            </kendo-tabstrip-tab>
+            <kendo-tabstrip-tab [selected]="myTabSelectiongmt[2].isSelected" [title]="myTabSelectiongmt[2].title">
+              <ng-template kendoTabTitle>
+                @if (myTabSelectiongmt[2].isSelected) {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                       viewBox="0 0 24 24">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h.535a3.5 3.5 0 1 0 6.93 0h3.07a3.5 3.5 0 1 0 6.93 0H21a1 1 0 0 0 1-1v-4a.999.999 0 0 0-.106-.447l-2-4A1 1 0 0 0 19 6h-5a2 2 0 0 0-2-2H4Zm14.192 11.59.016.02a1.5 1.5 0 1 1-.016-.021Zm-10 0 .016.02a1.5 1.5 0 1 1-.016-.021Zm5.806-5.572v-2.02h4.396l1 2.02h-5.396Z"
+                          clip-rule="evenodd"/>
+                  </svg>
+                  <span class="ft-monserrat-16">{{ myTabSelectiongmt[2].title }}</span>
+                } @else {
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                       viewBox="0 0 24 24">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h.535a3.5 3.5 0 1 0 6.93 0h3.07a3.5 3.5 0 1 0 6.93 0H21a1 1 0 0 0 1-1v-4a.999.999 0 0 0-.106-.447l-2-4A1 1 0 0 0 19 6h-5a2 2 0 0 0-2-2H4Zm14.192 11.59.016.02a1.5 1.5 0 1 1-.016-.021Zm-10 0 .016.02a1.5 1.5 0 1 1-.016-.021Zm5.806-5.572v-2.02h4.396l1 2.02h-5.396Z"
+                          clip-rule="evenodd"/>
+                  </svg>
+                  <span
+                    class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongmt[2].title }}</span>
+                }
+              </ng-template>
+              <!-----------------  gmt Daily Panen Kebun         -->
+              <ng-template kendoTabContent>
+                <app-grid-list-daily-panen [listData]="dailyPanenByMonthYear.gmt"
+                                           [isLoadingGrid3]="isLoadingGrid3"></app-grid-list-daily-panen>
+              </ng-template>
+            </kendo-tabstrip-tab>
+          </kendo-tabstrip>
+        </section>
+      </div>
+      <div class="mt-3">
+        <div class=" md:w-full mx-auto lg:w-[40%]">
+          <section id="PHK-3" class="bg-gray-600 rounded-t-lg p-1">
+            <div class="mt-3 mb-2">
+              <div class="text-center">
+                <span class="text-green-500 sh-text ft-monserrat-16">SUPPLIER PIHAK&nbsp;</span>
+                <span class="text-orange-500 sh-text ft-monserrat-16">TIGA</span>
+              </div>
+            </div>
+            <kendo-tabstrip (tabSelect)="TabSelected($event, 'gpt')" class="sh-icon">
+              <kendo-tabstrip-tab [selected]="myTabSelectiongpt[0].isSelected" [title]="myTabSelectiongpt[0].title">
+                <ng-template kendoTabTitle>
+                  @if (myTabSelectiongpt[0].isSelected) {
+                    <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                    </svg>
+                    <span class="ft-monserrat-16">{{ myTabSelectiongpt[0].title }}</span>
+                  } @else {
+                    <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                    </svg>
+                    <span
+                      class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongpt[0].title }}</span>
+                  }
+                </ng-template>
+                <!-----------------  gpt Monthly Delivery         -->
+                <ng-template kendoTabContent>
+<!--                  <app-grid-monthly-delivery-tbs-->
+<!--                    [data]="monthlyDelivery.gms"-->
+<!--                    [isLoadingGrid1]="isLoadingGrid1">-->
+<!--                  </app-grid-monthly-delivery-tbs>-->
+                  <app-grid-monthly-delivery-phk-tiga [data]="monthlyPihakTiga"></app-grid-monthly-delivery-phk-tiga>
+                </ng-template>
+              </kendo-tabstrip-tab>
+              <kendo-tabstrip-tab [selected]="myTabSelectiongpt[1].isSelected" [title]="myTabSelectiongpt[1].title">
+                <ng-template kendoTabTitle>
+                  @if (myTabSelectiongpt[1].isSelected) {
+                    <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                    </svg>
+                    <span class="ft-monserrat-16">{{ myTabSelectiongpt[1].title }}</span>
+                  } @else {
+                    <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true"
+                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                    </svg>
+                    <span
+                      class="ft-monserrat-16 text-gray-500 hover:text-gray-400">{{ myTabSelectiongpt[1].title }}</span>
+                  }
+                </ng-template>
+                <!-----------------  gpt Daily Delivery         -->
+                <ng-template kendoTabContent>
+                  <!--                  <app-grid-monthly-delivery-tbs-->
+                  <!--                    [data]="monthlyDelivery.gms"-->
+                  <!--                    [isLoadingGrid1]="isLoadingGrid1">-->
+                  <!--                  </app-grid-monthly-delivery-tbs>-->
+                  <app-grid-daily-delivery-phk-tiga [data]="dailyPihakTiga"></app-grid-daily-delivery-phk-tiga>
+                </ng-template>
+              </kendo-tabstrip-tab>
+            </kendo-tabstrip>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery-tbs">
+    <!--    <app-grid-list-daily-panen></app-grid-list-daily-panen>-->
+    <!--    <app-delivery-tbs-today-app></app-delivery-tbs-today-app>-->
+  </section>
+</section>

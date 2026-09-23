@@ -1,0 +1,422 @@
+<app-my-header [header]="headerTitle" [optionstyle]="'purple'"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<!--<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>-->
+
+<div class="mt-18 p-4">
+  <!--  <div class="text-center text-2xl font-bold text-cyan-500 mb-6 sh-text ft-header-monserrat-24 sh-text">{{ headerTitle }}</div>-->
+  <form action="" [formGroup]="form">
+    <div class="text-center text-purple-500 text-2xl fmontserrat-600">JENIS PRODUKSI</div>
+    <div class="text-center text-purple-500 text-2xl fmontserrat-600">{{ form.get('prod')?.value }}</div>
+    <div class="grid xl:grid-cols-3 lg:grid-cols-1 md:grid-cols-1 sm:grid-cols-1 gap-3 mt-5">
+      <!--Form Kontrak Sales-->
+      <div class="cols-span-1">
+        <kendo-card class="sh-icon" [style]="{width: '100%'}">
+          <kendo-card-header>
+            <span class="text-orange-500 text-xl fmontserrat-400 sh-text-0">Update Kontrak Sales</span>
+          </kendo-card-header>
+          <kendo-card-body>
+            <div class="flex flex-col gap-1 items-center mb-3">
+              <label class="text-gray-400 text-sm sh-text fmontserrat-400">Jenis Produksi <span
+                class="text-red-500">*</span></label>
+              <kendo-dropdownlist
+                formControlName="prod"
+                [data]="prodList"
+                [textField]="'text'"
+                [valueField]="'value'"
+                [valuePrimitive]="true"
+                (valueChange)="InputValueChange($event, 'prod')"
+                style="width: 280px"
+                class="sh-icon w-full">
+              </kendo-dropdownlist>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Tanggal Kontrak -->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-400 text-sm sh-text fmontserrat-400">Tgl. Kontrak <span
+                  class="text-red-500">*</span></label>
+                <kendo-datepicker
+                  formControlName="tgl_kon"
+                  [format]="'dd MMM yyyy'"
+                  (valueChange)="InputValueChange($event, 'tgl_kon')"
+                  class="sh-icon w-full fmontserrat-400">
+                </kendo-datepicker>
+              </div>
+              <!-- No. Kontrak -->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-400 text-sm sh-text fmontserrat-400">No. Kontrak <span
+                  class="text-red-500">*</span></label>
+                <kendo-textbox
+                  formControlName="no_kon"
+                  appUppercase
+                  placeholder="Nomor Kontrak"
+                  (change)="InputValueChange(null, 'no_kon')"
+                  class="sh-icon fmontserrat-400 sh-icon">
+                </kendo-textbox>
+              </div>
+              <!-- ID Supplier -->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-400 text-sm sh-text fmontserrat-400">Id Supplier <span
+                  class="text-red-500">*</span></label>
+                <!--            <kendo-textbox formControlName="id_supp" placeholder="ID Supplier" class="sh-icon"></kendo-textbox>-->
+                <kendo-dropdownlist
+                  formControlName="id_supp"
+                  [data]="listSupplier"
+                  [valuePrimitive]="true"
+                  textField="value"
+                  valueField="value"
+                  (valueChange)="InputValueChange($event, 'supp')"
+                  class="sh-icon fmontserrat-400">
+                </kendo-dropdownlist>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-green-600 text-sm sh-text fmontserrat-400">Nama Supplier</label>
+                <kendo-textbox [readonly]="true" formControlName="nm_supp" placeholder="nama supplier"
+                               class="sh-icon fmontserrat-400"></kendo-textbox>
+              </div>
+              <!-- Harga -->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-300 text-sm sh-text">Harga (Rp/Kg) <span class="text-red-500">*</span></label>
+                <kendo-numerictextbox
+                  formControlName="hrg"
+                  format="n2"
+                  [decimals]="2"
+                  [spinners]="false"
+                  (valueChange)="onHrgOrJmlChange()"
+                  class="sh-icon fmontserrat-400 w-full">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">Rp</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+              </div>
+              <!-- Include / Exclude PPN -->
+              <!--              <div class="grid grid-cols-2 gap-4">-->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-300 text-sm sh-text">PPN <span class="text-red-500">*</span></label>
+                <kendo-dropdownlist
+                  formControlName="in_ex"
+                  [data]="optionsProduct.inExList"
+                  [textField]="'text'"
+                  [valueField]="'text'"
+                  [valuePrimitive]="true"
+                  (valueChange)="InputValueChange($event, 'inEx')"
+                  class="sh-icon fmontserrat-400  w-full">
+                </kendo-dropdownlist>
+              </div>
+              <!-- Jumlah -->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-300 text-sm sh-text">Jumlah (Kg) <span class="text-red-500">*</span></label>
+                <kendo-numerictextbox
+                  formControlName="jml"
+                  format="n0"
+                  [decimals]="0"
+                  [spinners]="false"
+                  (valueChange)="onHrgOrJmlChange()"
+                  class="sh-icon fmontserrat-400 w-full">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">Kg</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+              </div>
+              <div class="text-center mt-5">
+                <span class="text-blue-400 text-xl font-bold fmontserrat-500 sh-text">Rp</span>
+                <span class="text-orange-400 text-2xl font-bold fmontserrat-500 sh-text">
+                    {{ form.get('ppn_rp')?.value | number: '1.0-0' }}
+                  </span>
+              </div>
+              <!--              </div>-->
+              <!-- Total (readonly) -->
+              <!--            <label class="text-gray-300 text-sm sh-text">Total (Rp)</label>-->
+              <div class="text-center mt-3">
+                <span class="text-blue-400 text-2xl font-bold fmontserrat-500 sh-text">Rp</span>
+                <span class="text-orange-400 text-2xl font-bold fmontserrat-500 sh-text">
+                {{ form.get('total')?.value | number: '1.0-0' }}
+              </span>
+              </div>
+
+              <!--  Mutu-->
+              <div class="flex flex-col gap-1">
+                <label class="text-gray-300 text-sm sh-text">Mutu <span class="text-red-500">*</span></label>
+                <!--            <kendo-textbox formControlName="mutu" placeholder="Mutu produk" class="sh-icon"></kendo-textbox>-->
+                <kendo-autocomplete
+                  [data]="optionsProduct.mutu"
+                  formControlName="mutu"
+                  class="sh-icon fmontserrat-400 w-full"></kendo-autocomplete>
+              </div>
+
+              <div class="flex flex-col gap-1 col-span-2">
+                <label class="text-gray-300 text-sm sh-text">Terbilang <span class="text-red-500">*</span></label>
+                <kendo-textarea formControlName="said" [rows]="2" class="sh-icon fmontserrat-400"></kendo-textarea>
+              </div>
+
+            </div>
+            <div class="mt-8">
+              <div class="w-96 border-1 border-gray-500 rounded-sm bg-gray-700 mx-auto p-3 sh-icon">
+                <div class="text-center">
+                  <button kendoButton
+                          (click)="MyButtonClick('save')"
+                          [themeColor]="myButton.save.themeColor"
+                          [disabled]="form.invalid"
+                          class="w-24 sh-icon" [svgIcon]="icon.save">
+                    <span class="fmontserrat-500 sh-text-0">{{ myButton.save.text }}</span>
+                  </button>&nbsp;&nbsp;
+                  <button kendoButton
+                          (click)="MyButtonClick('clear')"
+                          [themeColor]="myButton.clear.themeColor"
+                          class="w-24 sh-icon" [svgIcon]="icon.clear">
+                    <span class="fmontserrat-400 sh-text">{{ myButton.clear.text }}</span>
+                  </button>&nbsp;&nbsp;
+                  <button kendoButton
+                          (click)="MyButtonClick('delete')"
+                          [themeColor]="myButton.delete.themeColor"
+                          class="w-24 sh-icon" [svgIcon]="icon.delete">
+                    <span class="fmontserrat-400 sh-text-0">{{ myButton.delete.text }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </kendo-card-body>
+        </kendo-card>
+      </div>
+
+      <!--Grid Kontrak Sales-->
+      <div class="xl:col-span-2 lg:col-span-2">
+        <kendo-card class="sh-icon " [style]="{width: '100%'}">
+          <kendo-card-header>
+            <span class="text-green-500 text-xl fmontserrat-400 sh-text-0">LIST KONTRAK SALES</span>&nbsp;&nbsp;
+            <span class="text-purple-500 text-xl fmontserrat-400 sh-text-0">{{ currDate.monthLongStrYear }}</span>
+          </kendo-card-header>
+          <kendo-card-body>
+            <div class="">
+              <kendo-grid
+                [data]="listKontrakSales"
+                [selectable]=" {mode: 'single'}"
+                [loading]="isLoadingGrid1"
+                (selectionChange)="InputValueChange($event, 'table')"
+                [(selectedKeys)]="selectedKeysGrid1"
+                kendoGridSelectBy class="sh-icon">
+                <kendo-grid-column [headerClass]="'text-center'" [width]="50"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header font-bold"
+                         [style]="{width: '100%'}">{{ currDate.monthShortStrYear }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    @if (dataItem.prod == 'Cpo') {
+                      <div
+                        class="text-center font-grid-value  sh-text text-orange-500">{{ dataItem.tgl_kon | date: 'dd' }}
+                      </div>
+                    } @else {
+                      <div
+                        class="text-center font-grid-value  sh-text text-green-500">{{ dataItem.tgl_kon | date: 'dd' }}
+                      </div>
+                    }
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text fmontserrat-400 text-right text-white font-grid-header">
+                      TOTAL
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="50"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header font-bold"
+                         [style]="{width: '100%'}">Produk
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    @if (dataItem.prod === 'Cpo') {
+                      <div
+                        class="text-center font-grid-value  sh-text text-orange-500">{{dataItem.id_supp}} - {{ dataItem.prod.toUpperCase() }}
+                      </div>
+                    } @else {
+                      <div
+                        class="text-center font-grid-value  sh-text text-green-500">{{dataItem.id_supp}} - {{ dataItem.prod.toUpperCase() }}
+                      </div>
+                    }
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text fmontserrat-400 text-right text-white font-grid-header">
+                      <!--                    TOTAL-->
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="90"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">No Kontrak
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-center">
+                      {{ dataItem.no_kon }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      <!--            {{ summaryDataPksOlah.total_cpo_stok | number: '0.0-0' }}-->
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Harga
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.hrg | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      <!--            {{ summaryDataPksOlah.total_cpo_stok | number: '0.0-0' }}-->
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Jumlah
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.jml | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      {{ summKonSales.jumlah_kg | number: '0.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Total
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.total | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      {{ summKonSales.total_rp | number: '0.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="50"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Terkirim
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.terkirim | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      <!--                      {{ summKonSales.jumlah_kg | number: '0.0-0' }}-->
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Sisa
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    @if(dataItem.sisa < 0){
+                      <div class="font-grid-value  sh-text text-right text-orange-500">{{ dataItem.sisa | number: '1.0-0' }}</div>
+                    }
+                    @if(dataItem.sisa === 0){
+                      <div class="font-grid-value  sh-text text-right text-green-500">{{ dataItem.sisa | number: '1.0-0' }}</div>
+                    }
+                    @if(dataItem.sisa > 0){
+                      <div class="font-grid-value  sh-text text-right text-blue-300">{{ dataItem.sisa | number: '1.0-0' }}</div>
+                    }
+<!--                    <div class="font-grid-value  sh-text text-right"-->
+<!--                         [ngClass]="{ 'text-orange-500': dataItem.sisa < 0, 'text-green-500': dataItem.sisa >= 0 }">-->
+<!--                      {{ dataItem.sisa | number: '1.0-0' }}-->
+<!--                    </div>-->
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      <!--                      {{ summKonSales.jumlah_kg | number: '0.0-0' }}-->
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">PPN
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.ppn_rp | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white">
+                      {{ summKonSales.ppn_rp | number: '0.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#2196F3', 'color': '#fff'}"
+                                   [footerStyle]="{'background-color': '#1565C0', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text fmontserrat-400 text-center text-white font-grid-header"
+                         [style]="{width: '100%'}">Total - PPN
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                    <div class="font-grid-value  sh-text text-right">
+                      {{ dataItem.total - dataItem.ppn_rp | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="sh-text font-grid-footer text-right text-white fmontserrat-500">
+                      {{ summKonSales.total_rp - summKonSales.ppn_rp | number: '0.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+          </kendo-card-body>
+        </kendo-card>
+      </div>
+    </div>
+
+
+  </form>
+
+</div>

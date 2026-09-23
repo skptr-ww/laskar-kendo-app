@@ -1,0 +1,258 @@
+<app-my-header [header]="header" [optionstyle]="'primary'"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>
+
+
+<div class="mt-20" [formGroup]="frmHaStatement">
+  <div class="grid grid-cols-5 gap-4 p-3">
+    <section class="w-full border-1 border-gray-600 rounded-xl p-5 bg-gray-800 mx-auto col-span-2 "  [style]="{'min-height': '730px'}">
+      <div class="fquicksand-500 text-orange-500 dark:text-green-500 text-center text-xl pb-5 sh-text">INPUT DATA HECTARE STATEMENT</div>
+      <div class="grid grid-cols-2 gap-4 mt-3">
+        <div class="border-1 border-gray-500 text-green-500 bg-gray-600 rounded-sm pl-2 sh-text">
+          <span class="fquicksand-500">{{ myAppService.company.comp_name }}</span>
+        </div>
+        <kendo-combobox [data]="myAppService.company.estate" formControlName="comp_est"
+                        [valuePrimitive]="true"
+                        valueField="value"
+                        textField="label"
+                        (valueChange)="InputValueChange($event, 'company')"
+                        class="w-full fquicksand-500 sh-text" [style]="{color: '#4CAF50'}">
+        </kendo-combobox>
+        <div class="col-span-2 w-72 mx-auto">
+          <kendo-combobox [data]="myAppService.company.estate[indexEst].divisi" formControlName="divisi"
+                          [valuePrimitive]="true"
+                          textField="label"
+                          valueField="value"
+                          (valueChange)="InputValueChange($event, 'divisi')"
+                          class="w-full fquicksand-500 sh-text" [style]="{color: '#4CAF50'}">
+          </kendo-combobox>
+        </div>
+
+      </div>
+      <div class="w-full border-b-1 mt-4 border-gray-600"></div>
+      <div class="mt-3 grid grid-cols-3 gap-4">
+        <kendo-formfield>
+          <kendo-label for="id_blok" text="Id Blok" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'"></kendo-label>
+          <input id="id_blok" kendoTextBox formControlName="id_blok" placeholder="id blok" (change)="InputValueChange($event, 'id_blok')"/>
+        </kendo-formfield>
+
+
+        <kendo-label text="No Blok" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <input kendoTextBox formControlName="blok" placeholder="no blok">
+        </kendo-label>
+        <kendo-label text="Luas Areal" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="ha_area">-->
+          <kendo-numerictextbox format="#,###.00 Ha" formControlName="ha_area" placeholder="luas areal"></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Jalan Utama" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="jalut">-->
+          <kendo-numerictextbox format="#,###.00 Km" formControlName="jalut" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Jalan Pringgan" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="japring">-->
+          <kendo-numerictextbox format="#,###.00 km" formControlName="japring" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Jalan Produksi" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="japrod">-->
+          <kendo-numerictextbox format="#,###.00 Km" formControlName="japrod" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Jalan Kontrol" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="jakon">-->
+          <kendo-numerictextbox format="#,###.00 Mtr" formControlName="jakon" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Area Rumah" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="rumah">-->
+          <kendo-numerictextbox format="#,###.00 Ha" formControlName="rumah" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Area PKS" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="rumah">-->
+          <kendo-numerictextbox format="#,###.00 Ha" formControlName="pks" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Area Rawa" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="rawa">-->
+          <kendo-numerictextbox format="#,###.00 Ha" formControlName="rumah" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="SPH" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="sph">-->
+          <kendo-numerictextbox format="#,### Pkk/Ha" formControlName="sph" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Jumlah Pokok" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="pkk">-->
+          <kendo-numerictextbox format="#,### Btg" formControlName="pkk" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Luas Tanaman" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="ha_tnm">-->
+          <kendo-numerictextbox format="#,###.00 Ha" formControlName="ha_tnm" ></kendo-numerictextbox>
+        </kendo-label>
+        <kendo-label text="Tahun Tanaman" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <!--        <input kendoTextBox formControlName="ha_tnm">-->
+          <kendo-textbox formControlName="thn_tnm" ></kendo-textbox>
+        </kendo-label>
+
+        <kendo-label text="Material" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'">
+          <input kendoTextBox formControlName="mat" class="w-full">
+        </kendo-label>
+        <kendo-label text="Note" [labelCssClass]="'fmontserrat-300 text-sm text-orange-300'" class="col-span-3">
+          <kendo-textarea formControlName="note" [rows]="3"></kendo-textarea>
+        </kendo-label>
+      </div>
+      <div class="mt-5">
+        <div class="w-sm mx-auto">
+          <div class="grid grid-cols-3 gap-4">
+            <button kendoButton themeColor="info" [disabled]="!frmHaStatement.valid" (click)="OnClickButton('save')"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                @if(myButton.save.text == 'Save') {
+                  <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.414A2 2 0 0 0 20.414 6L18 3.586A2 2 0 0 0 16.586 3H5Zm3 11a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6H8v-6Zm1-7V5h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Z" clip-rule="evenodd"/>
+                    <path fill-rule="evenodd" d="M14 17h-4v-2h4v2Z" clip-rule="evenodd"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  {{myButton.save.text}}
+                }@else {
+                  <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  {{myButton.save.text}}
+                }
+              </div>
+
+            </button>
+            <button kendoButton themeColor="warning" (click)="OnClickButton('clear')"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                <svg class="sh-icon  w-[24px] h-[24px] text-gray-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15v3c0 .5523.44772 1 1 1h10.5M3 15v-4m0 4h11M3 11V6c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5M3 11h18m0 0v1M8 11v8m4-8v8m4-8v2m1.8956 5.9528 1.5047-1.5047m0 0 1.5048-1.5048m-1.5048 1.5048 1.4605 1.4604m-1.4605-1.4604-1.4604-1.4605"/>
+                </svg>
+                &nbsp;&nbsp;
+                {{myButton.clear.text}}
+              </div>
+
+            </button>
+            <button kendoButton themeColor="error" (click)="OnClickButton('delete')" [disabled]="selectedTbaleIndex.length == 0"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                </svg>
+                &nbsp;&nbsp;
+                {{myButton.delete.text}}
+              </div>
+
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!--    Grid Data-->
+    <section class="w-full border-1 border-gray-600 rounded-xl p-5 bg-gray-800 mx-auto col-span-3 "  [style]="{'min-height': '730px'}">
+      <div class="fquicksand-600 text-2xl text-blue-300 text-center sh-text">LIST OF HECTARE STATEMENT</div>
+      <div class="font-grid-value text-xl text-blue-300 text-center sh-text">DIVISI {{ myAppService.company.estate[indexEst].divisi[indexDiv].label }}</div>
+      <div class="grid grid-cols-3 gap-4 mt-4">
+        <div class="text-center">
+          <span class="font-grid-value text-orange-500 sh-text text-xl">Luas Areal : &nbsp;</span>
+          <span class="font-grid-value text-orange-500 sh-text text-xl">{{ haStatement.tot_ha_area | number: '1.0-2' }}
+            Ha</span>
+        </div>
+        <div class="text-center">
+          <span class="font-grid-value text-green-500 sh-text text-xl">Luas Tertanam : &nbsp;</span>
+          <span class="font-grid-value text-green-500 sh-text text-xl">{{ haStatement.tot_ha_tnm | number: '1.0-2' }}
+            Ha</span>
+        </div>
+        <div class="text-center">
+          <span class="font-grid-value text-orange-500 sh-text text-xl">Jumlah Pokok : &nbsp;</span>
+          <span
+            class="font-grid-value text-orange-500 sh-text text-xl">{{ haStatement.tot_pkk | number: '1.0-2' }}</span>
+        </div>
+      </div>
+      <div class="mt-3">
+        <kendo-grid [data]="haStatement.ha_stmnt"
+                    [selectable]=" {mode: 'single'}"
+                    [loading]="tableLoading"
+                    [(selectedKeys)]="selectedTbaleIndex"
+                    (selectionChange)="OnTableSelected($event)"
+                    style="max-height: 800px"
+                    kendoGridSelectBy class="shadow-xl">
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="80"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Id Blok</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.id_blok }}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="100"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">No Blok</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.blok }}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="70"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Tahun Tanam</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.thn_tnm }}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="80"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Luas Areal</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-right font-grid-value sh-text">{{ dataItem.ha_area | number: '1.2-2'}}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="80"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Luas Tanam</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-right font-grid-value  sh-text">{{ dataItem.ha_tnm | number: '1.2-2'}}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="50"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">SPH</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-right font-grid-value  sh-text">{{ dataItem.sph | number: '1.0-0'}}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="80"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Jml Pokok</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-right font-grid-value  sh-text">{{ dataItem.pkk | number: '1.0-0'}}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-blue-600/40'" [width]="150"
+                             [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff'}">
+            <ng-template kendoGridHeaderTemplate>
+              <div class="ftd-14  sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Material</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.mat}}</div>
+            </ng-template>
+          </kendo-grid-column>
+        </kendo-grid>
+      </div>
+
+    </section>
+
+  </div>
+</div>

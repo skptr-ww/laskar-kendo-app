@@ -1,0 +1,304 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap');
+
+@import "tailwindcss";
+@import "./assets/css/new-css/laskar-theme.css";
+/*@import "./assets/css/my-kendo-dark.css";*/
+
+
+@import "flowbite/src/themes/default.css";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    @apply dark:bg-gray-900 dark:text-white;
+    /*background-color: var(--color-gray-700);*/
+    /*color: var(--color-white);*/
+  }
+}
+
+
+.font-header {
+  font-family: "Satisfy", cursive;
+  font-weight: 400;
+  font-style: normal;
+  text-shadow: 2px 4px 7px #000000;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 32px;
+  line-height: 65px;
+}
+
+._font-grid-value {
+  font-family: 'Roboto', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-size: 12px;
+}
+
+._font-grid-header {
+  /*font-family: "Inter", sans-serif;*/
+  font-family: 'Quicksand', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+}
+
+
+.sh-text {
+  text-shadow: 2px 3px 4px #000000;
+  /*2px 3px 4px #ffffff;*/
+}
+
+.sh-text-0 {
+  text-shadow: 2px 1px 2px #000000;
+  /*2px 3px 4px #ffffff;*/
+}
+
+.sh-text-1 {
+  text-shadow: 2px 3px 4px #ffffff;
+}
+
+.sh-icon {
+  /* syntax: offset-x | offset-y | blur-radius | color */
+  filter: drop-shadow(2px 3px 4px rgb(0 0 0 / 0.9));
+}
+
+.sh-box {
+  /*box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 2px 3px 4px rgba(0, 0, 0, 0.09);*/
+  box-shadow: 2px 10px 15px -3px rgba(0, 0, 0, 0.3), 0 2px 3px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+.sh-text:hover {
+  text-shadow: 2px 4px 7px #000000;
+}
+
+.rotate {
+  transition: transform 0.5s ease-in-out;
+  color: var(--color-orange-500);
+}
+
+.rotate:hover {
+  transform: rotate(360deg);
+  color: green;
+}
+
+.text-md {font-size: 16px;} .text-xmd {font-size: 18px}
+
+.finter-300 {font-family: 'Inter', sans-serif;font-weight: 300;font-style: normal;}
+.finter-400 {font-family: 'Inter', sans-serif;font-weight: 400;font-style: normal;}
+.finter-500 {font-family: 'Inter', sans-serif;font-weight: 500;font-style: normal;}
+
+
+.roboto-300 {font-family: 'Roboto', sans-serif;font-weight: 300;font-style: normal;}
+.roboto-400 {font-family: 'Roboto', sans-serif;font-weight: 400;font-style: normal;}
+
+.fmontserrat-300 {font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;}
+.fmontserrat-400 {font-family: 'Montserrat', sans-serif;font-weight: 400;font-style: normal;}
+.fmontserrat-500 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;}
+.fmontserrat-600 {font-family: 'Montserrat', sans-serif;font-weight: 600;font-style: normal;}
+.fmontserrat-700 {font-family: 'Montserrat', sans-serif;font-weight: 700;font-style: normal;}
+.fmontserrat-800 {font-family: 'Montserrat', sans-serif;font-weight: 800;font-style: normal;}
+.fmontserrat-900 {font-family: 'Montserrat', sans-serif;font-weight: 900;font-style: normal;}
+
+.fquicksand-300 {font-family: 'Quicksand', sans-serif;font-weight: 300;font-style: normal;}
+.fquicksand-400 {font-family: 'Quicksand', sans-serif;font-weight: 400;font-style: normal;}
+.fquicksand-500 {font-family: 'Quicksand', sans-serif;font-weight: 500;font-style: normal;}
+.fquicksand-600 {font-family: 'Quicksand', sans-serif;font-weight: 600;font-style: normal;}
+.fquicksand-700 {font-family: 'Quicksand', sans-serif;font-weight: 700;font-style: normal;}
+
+.ft-monserrat-10 {font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;font-size: 10px}
+.ft-monserrat-12 {font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;font-size: 12px}
+.ft-monserrat-14 {font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;font-size: 14px}
+.ft-monserrat-16 {font-family: 'Montserrat', sans-serif;font-weight: 300;font-style: normal;font-size: 16px}
+
+.ft-header-monserrat-12 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;font-size: 12px}
+.ft-header-monserrat-14 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;font-size: 14px}
+.ft-header-monserrat-16 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;font-size: 16px}
+.ft-header-monserrat-18 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;font-size: 18px}
+.ft-header-monserrat-24 {font-family: 'Montserrat', sans-serif;font-weight: 500;font-style: normal;font-size: 24px}
+
+
+.ft-inter-10 {font-family: 'Inter', sans-serif;font-weight: 300;font-style: normal;font-size: 10px}
+.ft-inter-12 {font-family: 'Inter', sans-serif;font-weight: 300;font-style: normal;font-size: 12px}
+.ft-inter-14 {font-family: 'Inter', sans-serif;font-weight: 300;font-style: normal;font-size: 14px}
+.ft-inter-16 {font-family: 'Inter', sans-serif;font-weight: 500;font-style: normal;font-size: 16px}
+
+/* Definisi Keyframes dan Class Animasi */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+.k-animation-container {
+  z-index: 12000 !important;
+}
+
+
+.numeric-right.k-numerictextbox.k-widget .k-numeric-wrap input.k-input,
+.numeric-right.k-numerictextbox.k-widget .k-numeric-wrap .k-formatted-value,
+.numeric-right.k-numerictextbox.k-widget .k-numeric-wrap input[type="text"],
+.k-numeric-wrap.numeric-right input.k-input,
+.k-numeric-wrap.numeric-right .k-formatted-value {
+  text-align: right !important;
+  direction: ltr !important;
+}
+
+/* Shadow on all Kendo button SVG icons */
+.k-button .k-svg-icon svg {
+  /* Adjust to taste */
+  filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.9));
+  overflow: visible; /* helps prevent clipping in some cases */
+}
+
+/* Optional: stronger shadow on hover/focus */
+.k-button:hover .k-svg-icon svg,
+.k-button.k-focus .k-svg-icon svg,
+.k-button:focus-visible .k-svg-icon svg {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+/*Modal For Div*/
+.k-modal-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.k-modal-panel-mask {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #000000;
+  opacity: 0.5;
+}
+
+.k-numerictextbox input {
+  text-align: right;
+}
+
+.cursor-pointer-black {
+  cursor: url('./assets/black-pointer.svg') 2 0, pointer; /* path boleh disesuaikan */
+}
+
+
+
+
+/* Print styles for ngx-print A4 landscape */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Center the printed area */
+  #area-print {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Remove heavy shadows that can look messy on paper */
+  .shadow, .shadow-md, .shadow-lg, .shadow-xl, .sh-box {
+    box-shadow: none !important;
+  }
+
+  /* Optional: compact spacing for print */
+  .p-1 { padding: 2mm !important; }
+  .mt-4 { margin-top: 4mm !important; }
+
+  /* --- Force light theme (disable dark mode) in print area --- */
+  /* Hint browsers to prefer light colors */
+  #area-print { color-scheme: light; }
+
+  /* Ensure readable text color inside print area */
+  #area-print, #area-print * {
+    color: #000 !important;
+  }
+
+  /* Make table/grid backgrounds white, but avoid !important to keep inline header colors */
+  #area-print,
+  #area-print .k-grid,
+  #area-print .k-table,
+  #area-print .k-grid-table,
+  #area-print .k-grid-content,
+  #area-print table,
+  #area-print thead,
+  #area-print tbody,
+  #area-print tfoot,
+  #area-print tr,
+  #area-print td,
+  #area-print th {
+    background: #fff;
+  }
+
+  /* Neutralize common dark-utility text colors if present */
+  #area-print .text-white,
+  #area-print .dark\:text-white,
+  #area-print .dark\:text-gray-100,
+  #area-print .dark\:text-gray-200 {
+    color: #000 !important;
+  }
+
+  /* Remove decorative text shadows for crisp print */
+  #area-print .sh-text,
+  #area-print .sh-text-0,
+  #area-print .sh-text-1 {
+    text-shadow: none !important;
+  }
+}
+
+
+/* Print zebra striping for table/grid body rows */
+@media print {
+  /* Ensure cell backgrounds follow row background */
+  #area-print tbody td,
+  #area-print .k-grid-table tbody td,
+  #area-print .k-table-tbody td {
+    background-color: inherit !important;
+  }
+
+  /* Odd rows: white */
+  #area-print .k-grid-table tbody tr:nth-child(odd),
+  #area-print .k-table-tbody tr:nth-child(odd),
+  #area-print table tbody tr:nth-child(odd) {
+    background-color: #ffffff !important;
+  }
+
+  /* Even rows: light gray */
+  #area-print .k-grid-table tbody tr:nth-child(even),
+  #area-print .k-table-tbody tr:nth-child(even),
+  #area-print table tbody tr:nth-child(even) {
+    background-color: #f2f2f2 !important; /* adjust to #f5f5f5 or #efefef if you prefer */
+  }
+}

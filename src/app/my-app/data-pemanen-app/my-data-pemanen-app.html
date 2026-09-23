@@ -1,0 +1,227 @@
+<app-my-header [header]="header" [optionstyle]="'purple'"></app-my-header>
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>
+<div class="mt-18 p-5">
+  <div class="grid grid-cols-3 gap-4" [formGroup]="frmPemanen">
+    <section class="w-full border-1 border-gray-600 rounded-xl p-5 bg-gray-800 mx-auto col-span-2 "
+             [style]="{'min-height': '730px'}" [ngClass]="{'border-green-200': isLoadingGrid}">
+      <div class="ft-inter text-2xl text-orange-500 dark:text-purple-500 text-center pb-5 sh-text">INPUT DATA PEMANEN
+      </div>
+      <div class="mt-3 grid grid-cols-3 gap-4">
+        <div class="border-1 border-gray-500 text-green-500 bg-gray-600 rounded-sm pl-2 sh-text">
+          <span class="fquicksand-500">{{ myAppService.company.comp_name }}</span>
+        </div>
+        <kendo-combobox [data]="myAppService.company.estate" formControlName="comp_est"
+                        [valuePrimitive]="true"
+                        valueField="value"
+                        textField="label"
+                        (valueChange)="InputValueChange($event, 'estate')"
+                        class="w-full fquicksand-500 sh-text" [style]="{color: '#4CAF50'}">
+        </kendo-combobox>
+        <kendo-combobox [data]="myAppService.company.estate[indexEst].divisi" formControlName="divisi"
+                        [valuePrimitive]="true"
+                        valueField="value"
+                        textField="label"
+                        (valueChange)="InputValueChange($event, 'divisi')"
+                        class="w-full fquicksand-500" [style]="{color: '#4CAF50'}">
+        </kendo-combobox>
+      </div>
+
+
+      <div class="mt-2 grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3">
+          <kendo-formfield>
+<!--            <kendo-label [for]="id_pmn" text="*Id" #id_pmn-->
+<!--                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>-->
+            <label for="id_pmn" class="text-orange-400 fquicksand-400 label-input">
+              <span class="required-asterisk">*</span> Id
+            </label>
+
+            <input kendoTextBox id="id_pmn" formControlName="nm_id" placeholder="id pemanen" class="styled-textbox"/>
+          </kendo-formfield>
+          <kendo-formfield>
+<!--            <kendo-label [for]="firstName" text="First Name" #firstName-->
+<!--                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>-->
+            <label for="id_pmn" class="text-orange-400 fquicksand-400 label-input">
+              <span class="required-asterisk">*</span> First Name
+            </label>
+            <input kendoTextBox formControlName="first_name" placeholder="nama depan" class="styled-textbox"/>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="lastName" text="Last Name" #lastName
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <input kendoTextBox formControlName="last_name" placeholder="nama belakang / keluarga"
+                   class="styled-textbox"/>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+<!--            <kendo-label [for]="tglLahir" text="Tanggal Lahir" #tglLahir-->
+<!--                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>-->
+            <label for="id_pmn" class="text-orange-400 fquicksand-400 label-input">
+              <span class="required-asterisk">*</span> Tanggal Lahir
+            </label>
+            <kendo-datepicker format="dd MMM yyyy" formControlName="tgl_lahir" placeholder="tanggal lahir"
+                              class="styled-textbox"></kendo-datepicker>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="no_ktp" text="No KTP" #no_ktp
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <input kendoTextBox formControlName="no_ktp" placeholder="no ktp" class="styled-textbox"/>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="alamat" text="Alamat" #alamat
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <textarea kendoTextArea id="alamat" formControlName="almt" placeholder="alamat lengkap"
+                      class="styled-textbox" [rows]="3"></textarea>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="no_hp" text="No Telephone / HP" #no_hp
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <input kendoTextBox formControlName="no_hp" placeholder="no hp" class="styled-textbox"/>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="nm_istri" text="Nama Istri" #nm_istri
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <input kendoTextBox formControlName="nm_istri" placeholder="nama istri bila ada"
+                   class="styled-textbox"/>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="jml_ank" text="Jumlah Anak" #jml_ank
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <kendo-numerictextbox formControlName="jml_ank" placeholder="jumlah anak bila ada"
+                                  class="styled-textbox" format="n0">
+            </kendo-numerictextbox>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label [for]="note" text="Note" #note
+                         class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <textarea kendoTextArea formControlName="note" placeholder="tuliskan catatan bila ada"
+                      class="styled-textbox" [rows]="5"></textarea>
+          </kendo-formfield>
+        </div>
+        <div>
+          <kendo-formfield>
+            <kendo-label text="Status Active" class="text-orange-400 fquicksand-400 label-input"></kendo-label>
+            <kendo-switch [onLabel]="'Yes'" [offLabel]="'No'" formControlName="status"></kendo-switch>
+          </kendo-formfield>
+        </div>
+      </div>
+
+      <!--      Button sectiopn-->
+      <div class="mt-10 ">
+        <div class="w-sm mx-auto">
+          <div class="grid grid-cols-3 gap-4">
+            <button kendoButton themeColor="info" [disabled]="!frmPemanen.valid" (click)="OnClickButton('save')"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                @if (myButton.save.text == 'Save') {
+                  <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                       viewBox="0 0 24 24">
+                    <path fill-rule="evenodd"
+                          d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.414A2 2 0 0 0 20.414 6L18 3.586A2 2 0 0 0 16.586 3H5Zm3 11a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6H8v-6Zm1-7V5h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Z"
+                          clip-rule="evenodd"/>
+                    <path fill-rule="evenodd" d="M14 17h-4v-2h4v2Z" clip-rule="evenodd"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  {{ myButton.save.text }}
+                } @else {
+                  <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  {{ myButton.save.text }}
+                }
+              </div>
+
+            </button>
+            <button kendoButton themeColor="warning" (click)="OnClickButton('clear')"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                <svg class="sh-icon  w-[24px] h-[24px] text-gray-700" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 15v3c0 .5523.44772 1 1 1h10.5M3 15v-4m0 4h11M3 11V6c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v5M3 11h18m0 0v1M8 11v8m4-8v8m4-8v2m1.8956 5.9528 1.5047-1.5047m0 0 1.5048-1.5048m-1.5048 1.5048 1.4605 1.4604m-1.4605-1.4604-1.4604-1.4605"/>
+                </svg>
+                &nbsp;&nbsp;
+                {{ myButton.clear.text }}
+              </div>
+
+            </button>
+            <button kendoButton themeColor="error" (click)="OnClickButton('delete')"
+                    [disabled]="selectedTableIndex.length == 0"
+                    class="ft-monserrat-16 sh-text">
+              <div class="flex">
+                <svg class="sh-icon w-[24px] h-[24px] text-gray-800 dark:text-white" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"/>
+                </svg>
+                &nbsp;&nbsp;
+                {{ myButton.delete.text }}
+              </div>
+
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<!--    GRID TABLE-->
+    <section class="w-full border-1 border-gray-600 rounded-xl p-5 bg-gray-800 mx-auto">
+      <div class="ft-inter text-2xl text-orange-500 dark:text-purple-500 text-center pb-5 sh-text">LIST DATA PEMANEN</div>
+      <div class="mt-3">
+        <kendo-grid [data]="listPemanen"
+                    [selectable]="{mode: 'single'}"
+                    [loading]="isLoadingGrid"
+                    [(selectedKeys)]="selectedTableIndex"
+                    style="height: 600px;"
+                    (selectionChange)="InputValueChange($event, 'table')"
+                    kendoGridSelectBy>
+          <kendo-grid-column [headerClass]="'text-center bg-purple-600/40'" [width]="50">
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Id</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.nm_id }}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-purple-600/40'" >
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">Nama Pemanen</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.nama }}</div>
+            </ng-template>
+          </kendo-grid-column>
+          <kendo-grid-column [headerClass]="'text-center bg-purple-600/40'" >
+            <ng-template kendoGridHeaderTemplate>
+              <div class=" sh-text font-grid-header text-center text-blue-300" [style]="{width: '100%'}">No HP</div>
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+              <div class="text-center font-grid-value  sh-text">{{ dataItem.no_hp }}</div>
+            </ng-template>
+          </kendo-grid-column>
+        </kendo-grid>
+      </div>
+    </section>
+  </div>
+
+
+</div>

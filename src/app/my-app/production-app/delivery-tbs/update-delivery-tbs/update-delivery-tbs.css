@@ -1,0 +1,10 @@
+
+.main-container {background-color: var(--color-gray-500);width: 100%;border-radius: 5px;padding: 7px;}
+.main-section {background-color: var(--color-gray-400);width: 100%;padding: 10px;border-radius: 5px;}
+.company-section-container:hover{background-color: var(--color-green-700);width: 100%;border-radius: 5px;padding: 7px;}
+.delivery-section-container:hover{background-color: var(--color-blue-700);width: 100%;border-radius: 5px;padding: 7px;}
+.site-section-container:hover{background-color: var(--color-orange-700);width: 100%;border-radius: 5px;padding: 7px;}
+.factory-section-container:hover{background-color: var(--color-orange-500);width: 100%;border-radius: 5px;padding: 7px;}
+.width-label {width: 120px} .width-label-1 {width: 150px} .sh-text-1 {text-shadow: 2px 4px 3px #3e3d3d;}
+.k-numerictextbox .k-input-inner {text-align: right;}
+.k-numerictextbox.k-focus .k-input-inner {text-align: left;}

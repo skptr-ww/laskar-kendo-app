@@ -1,0 +1,638 @@
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+<app-dialog-modal-app [dialog]="showDialogModal" [showDialog]="showDialogModal.show" (actionDialog)="CloseModalDialog($event)"></app-dialog-modal-app>
+<div [formGroup]="myProdService.frmDeliveryTbs">
+  <section id="company">
+    <div class="main-container company-section-container shadow">
+      <div class="main-section">
+        <div class="grid grid-cols-3 gap-4">
+          <div>
+            <div class="text-gray-900 sh-text">Company</div>
+            <div class="border-1 border-gray-500 text-green-500 bg-gray-700 rounded-sm pl-2 pb-1 sh-text">
+              <div class="fquicksand-500 mt-1">{{ myAppService.company.comp_name }}</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-gray-900 sh-text">Estate</div>
+            <kendo-combobox [data]="myAppService.company.estate" formControlName="comp_est"
+                            [valuePrimitive]="true"
+                            valueField="value"
+                            textField="label"
+                            class="w-full fquicksand-500 sh-text" [style]="{color: '#4CAF50'}">
+            </kendo-combobox>
+          </div>
+          <div>
+            <div class="text-gray-900 sh-text">Estate</div>
+            <kendo-combobox [data]="myAppService.company.estate[myProdService.defCompany.indexEst].divisi"
+                            formControlName="divisi"
+                            [valuePrimitive]="true"
+                            valueField="value"
+                            textField="label"
+                            (valueChange)="InputValueChange($event, 'divisi')"
+                            class="w-full fquicksand-500" [style]="{color: '#4CAF50'}">
+            </kendo-combobox>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--
+      Section di bawah ini Untuk Input Data Pengiriman
+  -->
+  <section id="input-data-pengiriman">
+    <div class="main-container delivery-section-container shadow mt-2">
+      <div class="grid grid-cols-3 gap-4">
+        <div class="main-section col-span-2">
+          <div class="grid lg:grid-cols-2 gap-4">
+            <div class="flex mt-1">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-purple-400 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                  </svg>
+                </div>
+                <div class="width-label ft-monserrat-14 sh-text-1 text-gray-800">tgl panen</div>
+              </div>
+              <kendo-datepicker formControlName="tgl_panen" format="dd MMM yyyy" [style]="{width: '180px'}"
+                                class="sh-icon" (valueChange)="InputValueChange($event, 'tgl_panen', 0)">">
+              </kendo-datepicker>
+            </div>
+
+            <div class="flex">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-red-700 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                          d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+                  </svg>
+                </div>
+                <div class="width-label ft-monserrat-14 sh-text-1 text-gray-800">no spb kebun</div>
+              </div>
+              <div class="flex">
+                <kendo-textbox class="sh-icon" formControlName="monthYearStr" [readonly]="true"
+                               [style]="{color: '#4CAF50', width: '80px'}"></kendo-textbox>
+                <kendo-svgicon [icon]="minusIcon" size="large" class="mt-2 text-gray-700 sh-icon"></kendo-svgicon>
+                <kendo-textbox class="sh-icon" formControlName="divisi" [readonly]="true"
+                               [style]="{color: '#4CAF50', width: '60px'}"></kendo-textbox>
+                <kendo-svgicon [icon]="minusIcon" size="large" class="mt-2 text-gray-700 sh-icon"></kendo-svgicon>
+                <kendo-textbox
+                  class="sh-icon"
+                  [style.width.px]="140"
+                  placeholder="no spb"
+                  formControlName="spb_kbn"
+                  (blur)="SearchNoSpb()"
+                >
+                  <ng-template kendoTextBoxSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <button kendoButton fillMode="flat"
+                            [themeColor]="'primary'"
+                            [svgIcon]="searchIcon"
+                            (click)="SearchNoSpb()"></button>
+                  </ng-template>
+                </kendo-textbox>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-4">
+            <div class="flex mt-2">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-orange-700 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                  </svg>
+                </div>
+                <div class="width-label ft-monserrat-14 sh-text-1 text-gray-800">truck id</div>
+              </div>
+              <kendo-textbox class="sh-icon" formControlName="ve_id" appUppercase></kendo-textbox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-blue-500 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="2"
+                          d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                  </svg>
+                </div>
+                <div class="width-label ft-monserrat-14 sh-text-1 text-gray-800">nama supir</div>
+              </div>
+              <kendo-textbox class="sh-icon" formControlName="drv_nm"></kendo-textbox>
+            </div>
+          </div>
+        </div>
+        <div class="main-section">
+          <div class="flex mt-2">
+            <div class="flex">
+              <div class="pr-3">
+                <svg class="w-5 h-5 text-gray-800 dark:text-purple-400 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                </svg>
+              </div>
+              <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">tgl & jam muat</div>
+            </div>
+            <kendo-datetimepicker formControlName="tgl_muat" format="dd MMM yyyy - HH:mm" [style]="{width: '220px'}"
+                                  class="sh-icon"></kendo-datetimepicker>
+          </div>
+          <div class="flex mt-2">
+            <div class="flex">
+              <div class="pr-3">
+                <svg class="w-5 h-5 text-gray-800 dark:text-purple-400 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                </svg>
+              </div>
+              <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">tgl jam berangkat</div>
+            </div>
+            <kendo-datetimepicker formControlName="tgl_brkt" format="dd MMM yyyy - HH:mm" [style]="{width: '220px'}"
+                                  class="sh-icon"></kendo-datetimepicker>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--
+   Section di bawah ini Untuk Input Panen Kebun
+ -->
+  <section id="panen-kebun">
+    <div class="main-container site-section-container shadow mt-2">
+      <div class="main-section">
+        <div class="mt-1">
+          <button kendoButton themeColor="primary" class="sh-text sh-icon" (click)="AddPanenKbn()">
+            <div class="flex">
+              <div>
+                <svg class="w-5 h-5 text-gray-800 dark:text-white sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 12h14m-7 7V5"/>
+                </svg>
+              </div>
+              <div class="text-sm ml-2">
+                Add Panen
+              </div>
+            </div>
+          </button>
+        </div>
+        <div class="mt-3" formArrayName="panen_kebun">
+          <kendo-grid [data]="panenKebunControls">
+            <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Id Blok</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div [formGroupName]="rowIndex">
+                  <kendo-autocomplete [data]="listHaStatement.ha_stmnt"
+                                      class="fmontserrat-300 sh-icon"
+                                      formControlName="id_blok"
+                                      [kendoDropDownFilter]=idBlokfilterSettings
+                                      (valueChange)="IdBlokChange($event, rowIndex)"
+                                      placeholder="id blok"
+                                      valueField="id_blok">
+                  </kendo-autocomplete>
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <div class="ft-inter-14 text-right">TOTAL</div>
+              </ng-template>
+            </kendo-grid-column>
+              <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                 [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                 [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                <ng-template kendoGridHeaderTemplate>
+                  <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Blok</div>
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                  <div [formGroupName]="rowIndex">
+                    <kendo-textbox formControlName="blok" class="w-full sh-icon"></kendo-textbox>
+                  </div>
+                </ng-template>
+              </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Jml Janjang
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div [formGroupName]="rowIndex">
+                  <kendo-numerictextbox formControlName="jml_jjg"
+                                        class="w-full sh-icon" [format]="'n0'"
+                                        [spinners]="false"
+                                        (input)="InputValueChange($event, 'total_brt', rowIndex)">
+                    <ng-template kendoSuffixTemplate>
+                      <kendo-textbox-separator></kendo-textbox-separator>
+                      <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Janjang</span>
+                    </ng-template>
+                  </kendo-numerictextbox>
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <kendo-numerictextbox [value]="totalPanenKbn.tot_jml_jjg"
+                                      class="w-full sh-icon"
+                                      [format]="'n0'"
+                                      [spinners]="false"
+                                      [disabled]="true">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Janjang</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">BJR</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div [formGroupName]="rowIndex">
+                  <kendo-numerictextbox formControlName="kmdl"
+                                        class="w-full sh-icon" [format]="'n0'"
+                                        [spinners]="false"
+                                        (input)="InputValueChange($event, 'total_brt', rowIndex)">
+                    <ng-template kendoSuffixTemplate>
+                      <kendo-textbox-separator></kendo-textbox-separator>
+                      <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+                    </ng-template>
+                  </kendo-numerictextbox>
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <kendo-numerictextbox [value]="totalPanenKbn.tot_rata_kmdl"
+                                      class="w-full sh-icon"
+                                      [format]="'n0'"
+                                      [spinners]="false"
+                                      [disabled]="true">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate let-rowIndex="rowIndex">
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Brondolan
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div [formGroupName]="rowIndex">
+                  <kendo-numerictextbox formControlName="brdln"
+                                        class="w-full sh-icon" [format]="'n0'"
+                                        [spinners]="false"
+                                        (input)="InputValueChange($event, 'total_brt', rowIndex)">
+                    <ng-template kendoSuffixTemplate>
+                      <kendo-textbox-separator></kendo-textbox-separator>
+                      <div class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</div>
+                    </ng-template>
+                  </kendo-numerictextbox>
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <kendo-numerictextbox [value]="totalPanenKbn.tot_brdln"
+                                      class="w-full sh-icon"
+                                      [format]="'n0'"
+                                      [spinners]="false"
+                                      [disabled]="true">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="80"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Jml Berat
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div [formGroupName]="rowIndex">
+                  <kendo-numerictextbox [value]="panenKebunControls[rowIndex].get('jml_brt')?.value"
+                                        class="w-full sh-icon"
+                                        [format]="'n0'"
+                                        [spinners]="false"
+                                        [disabled]="true">
+                    <ng-template kendoSuffixTemplate>
+                      <kendo-textbox-separator></kendo-textbox-separator>
+                      <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+                    </ng-template>
+                    <ng-template kendoGridFooterTemplate>
+                      <kendo-numerictextbox [value]="totalPanenKbn.tot_jml_brt"
+                                            class="w-full sh-icon"
+                                            [format]="'n0'"
+                                            [spinners]="false"
+                                            [disabled]="true">
+                        <ng-template kendoSuffixTemplate>
+                          <kendo-textbox-separator></kendo-textbox-separator>
+                          <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+                        </ng-template>
+                      </kendo-numerictextbox>
+                    </ng-template>
+                  </kendo-numerictextbox>
+                </div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Action</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div class="flex justify-center">
+                  <button kendoButton [svgIcon]="plusIcon" themeColor="success" class="sh-icon text-center"
+                          (click)="AddPanenKbn()" kendoTooltip title="Remove this row"></button>&nbsp;&nbsp;
+                  <button kendoButton [svgIcon]="trashIcon" themeColor="error" class="sh-icon text-center"
+                          (click)="RemovePanenKbn(rowIndex)" kendoTooltip title="Remove this row"></button>
+                </div>
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--
+      Section di bawah ini Untuk Input Timbangan Pabrik
+    -->
+  <section id="penerimaan-pabrik" formGroupName="penerimaan_pks">
+    <div class="main-container factory-section-container shadow mt-2">
+      <div class="main-section">
+        <div class="grid grid-cols-4 gap-4">
+          <!--       column 1-->
+          <section class="border-r border-gray-500">
+            <div class="flex mt-1 ">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-blue-500 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 4h12M6 4v16M6 4H5m13 0v16m0-16h1m-1 16H6m12 0h1M6 20H5M9 7h1v1H9V7Zm5 0h1v1h-1V7Zm-5 4h1v1H9v-1Zm5 0h1v1h-1v-1Zm-3 4h2a1 1 0 0 1 1 1v4h-4v-4a1 1 0 0 1 1-1Z"/>
+                </svg>
+                <div class="ml-3 sh-text ft-monserrat-14 text-gray-800 width-label-1">Id PKS</div>
+              </div>
+              <kendo-combobox [data]="listDataPks" formControlName="id_pks"
+                              [valuePrimitive]="true"
+                              valueField="id"
+                              textField="nama"
+                              class="fquicksand-500 sh-icon"
+                              [style]="{color: '#4CAF50', width: '280px'}"></kendo-combobox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-red-700 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M20 14h-2.722L11 20.278a5.511 5.511 0 0 1-.9.722H20a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1ZM9 3H4a1 1 0 0 0-1 1v13.5a3.5 3.5 0 1 0 7 0V4a1 1 0 0 0-1-1ZM6.5 18.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM19.132 7.9 15.6 4.368a1 1 0 0 0-1.414 0L12 6.55v9.9l7.132-7.132a1 1 0 0 0 0-1.418Z"/>
+                </svg>
+                <div class="ml-3 sh-text ft-monserrat-14 text-gray-800 width-label-1">No SPB PKS</div>
+              </div>
+              <kendo-textbox formControlName="no_spb_pks" class="sh-icon"
+                             [style]="{color: '#4CAF50', width: '180px'}"></kendo-textbox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-green-700 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd"
+                        d="M12 2a7 7 0 0 0-7 7 3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1V9a5 5 0 1 1 10 0v7.083A2.919 2.919 0 0 1 14.083 19H14a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1a2 2 0 0 0 1.732-1h.351a4.917 4.917 0 0 0 4.83-4H19a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3 7 7 0 0 0-7-7Zm1.45 3.275a4 4 0 0 0-4.352.976 1 1 0 0 0 1.452 1.376 2.001 2.001 0 0 1 2.836-.067 1 1 0 1 0 1.386-1.442 4 4 0 0 0-1.321-.843Z"
+                        clip-rule="evenodd"/>
+                </svg>
+                <div class="ml-3 sh-text ft-monserrat-14 text-gray-800 width-label-1">Krani Timbang</div>
+              </div>
+              <kendo-autocomplete [data]="listDataPks[indexPksSelected].krani_timbang"
+                                  formControlName="krn_tbg" class="sh-icon"
+                                  [style]="{color: '#4CAF50', width: '250px'}">
+              </kendo-autocomplete>
+            </div>
+
+            <div class="flex mt-2">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-purple-400 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                  </svg>
+                </div>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">tgl & jam masuk</div>
+              </div>
+              <kendo-datetimepicker formControlName="tgl_mas" format="dd MMM yyyy - HH:mm"
+                                    [style]="{color: '#4CAF50', width: '220px'}"
+                                    class="sh-icon">
+              </kendo-datetimepicker>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <div class="pr-3">
+                  <svg class="w-5 h-5 text-gray-800 dark:text-purple-400 sh-icon" aria-hidden="true"
+                       xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                  </svg>
+                </div>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">tgl & jam keluar</div>
+              </div>
+              <kendo-datetimepicker formControlName="tgl_kel" format="dd MMM yyyy - HH:mm"
+                                    [style]="{color: '#4CAF50', width: '220px'}"
+                                    class="sh-icon">
+              </kendo-datetimepicker>
+            </div>
+
+          </section>
+          <!--          coumn 2-->
+          <section class="border-r border-gray-500">
+            <div class="flex">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-red-500 mr-3 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                </svg>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">Berat Bruto</div>
+              </div>
+              <kendo-numerictextbox formControlName="brt_bto"
+                                    class="sh-icon" [style]="{color: '#4CAF50', width: '150px'}" [format]="'n0'"
+                                    (input)="InputValueChange($event, 'netto')"
+                                    [spinners]="false">
+                <ng-template kendoSuffixTemplate>
+                  <kendo-textbox-separator></kendo-textbox-separator>
+                  <span class="p-1 ft-inter-14 text-orange-500 font-bold">Kg</span>
+                </ng-template>
+              </kendo-numerictextbox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-yellow-500 mr-3 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                </svg>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">Berat Tare</div>
+              </div>
+              <kendo-numerictextbox formControlName="brt_tra"
+                                    class="sh-icon" [style]="{color: '#4CAF50', width: '150px'}" [format]="'n0'"
+                                    (input)="InputValueChange($event, 'netto')"
+                                    [spinners]="false">
+                <ng-template kendoSuffixTemplate>
+                  <kendo-textbox-separator></kendo-textbox-separator>
+                  <span class="p-1 ft-inter-14 text-orange-500 font-bold">Kg</span>
+                </ng-template>
+              </kendo-numerictextbox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-yellow-500 mr-3 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                </svg>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">Netto 1</div>
+              </div>
+              <kendo-numerictextbox [value]="netto1"
+                                    class="sh-icon" [style]="{color: 'white', width: '150px'}" [format]="'n0'"
+                                    [spinners]="false" [readonly]="true" [disabled]="true">
+                <ng-template kendoSuffixTemplate>
+                  <kendo-textbox-separator></kendo-textbox-separator>
+                  <span class="p-1 ft-inter-14 text-white font-bold">Kg</span>
+                </ng-template>
+              </kendo-numerictextbox>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-yellow-500 mr-3 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                </svg>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">Sortasi</div>
+              </div>
+              <div class="flex">
+                <kendo-numerictextbox formControlName="sort_kg"
+                                      class="sh-icon" [style]="{color: '#4CAF50', width: '150px'}" [format]="'n0'"
+                                      (input)="InputValueChange($event, 'netto')"
+                                      [spinners]="false">
+                  <ng-template kendoSuffixTemplate>
+                    <kendo-textbox-separator></kendo-textbox-separator>
+                    <span class="p-1 ft-inter-14 text-orange-500 font-bold">Kg</span>
+                  </ng-template>
+                </kendo-numerictextbox>
+                <div class="ml-3">
+                  <kendo-numerictextbox class="sh-icon"
+                                        [disabled]="true"
+                                        [style]="{color: 'white', width: '70px'}"
+                                        [value]="this.myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'sort_pr'])?.value"
+                                        format="n1" [readonly]="true" [spinners]="false">
+                    <ng-template kendoSuffixTemplate>
+                      <kendo-textbox-separator></kendo-textbox-separator>
+                      <span class="p-1 ft-inter-14 text-white font-bold">%</span>
+                    </ng-template>
+                  </kendo-numerictextbox>
+                </div>
+              </div>
+            </div>
+            <div class="flex mt-2">
+              <div class="flex">
+                <svg class="w-5 h-5 text-gray-800 dark:text-yellow-500 mr-3 sh-icon" aria-hidden="true"
+                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h6l2 4m-8-4v8m0-8V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9h2m8 0H9m4 0h2m4 0h2v-4m0 0h-5m3.5 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-10 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+                </svg>
+                <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800">Netto 2</div>
+              </div>
+              <kendo-numerictextbox [value]="myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'brt_nto'])?.value"
+                                    class="sh-icon" [style]="{color: 'white', width: '150px'}" [format]="'n0'"
+                                    [spinners]="false"
+                                    [readonly]="true" [disabled]="true">
+                <ng-template kendoSuffixTemplate>
+                  <kendo-textbox-separator></kendo-textbox-separator>
+                  <span class="p-1 ft-inter-14 text-white font-bold">Kg</span>
+                </ng-template>
+              </kendo-numerictextbox>
+            </div>
+          </section>
+          <!--          column 3-->
+          <section id="note-section" CLASS="border-r border-gray-500">
+            <div class="flex">
+              <svg class="w-5 h-5 text-gray-800 dark:text-orange-500 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+              </svg>
+              <div class="width-label-1 ft-monserrat-14 sh-text-1 text-gray-800" >Note</div>
+            </div>
+            <div class="mt-3 w-10/12">
+              <kendo-textarea [rows]="5" class="w-full sh-icon ft-monserrat-14" formControlName="note" placeholder="masukan catatan untuk sortasi"></kendo-textarea>
+            </div>
+          </section>
+          <!--          column 4-->
+          <section id="result-section">
+            <div class="text-center">
+              <span
+                class="sh-text text-8xl text-green-700 fquicksand-700">{{ myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'brt_nto'])?.value | number: '0.0-0' }}</span>
+              <span class="sh-text text-6xl text-green-700">&nbsp;&nbsp;Kg</span>
+            </div>
+            <div class="text-center mt-5">
+              @if(myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'sort_pr'])?.value > 5) {
+                <span
+                  class="sh-text text-6xl text-red-500">{{ myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'sort_pr'])?.value | number: '0.1-1' }}</span>
+                <span class="sh-text text-6xl text-red-500">&nbsp;&nbsp;%</span>
+              }@else {
+                <span
+                  class="sh-text text-7xl text-blue-500">{{ myProdService.frmDeliveryTbs.get(['penerimaan_pks', 'sort_pr'])?.value | number: '0.1-1' }}</span>
+                <span class="sh-text text-6xl text-blue-500">&nbsp;&nbsp;%</span>
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="button-section">
+    <section id="button-section">
+      <div class="w-full mt-4 flex justify-end">
+        <div class=" bg-gray-200/2 p-3 rounded-sm border border-gray-500 sh-box">
+          @if (myButton.save.text === 'Save') {
+            <!--            [disabled]="!frmDelivery.valid"-->
+            <button kendoButton class="sh-icon sh-text" themeColor="success" [svgIcon]="checkIcon" style="width: 100px"
+                    [disabled]="!myProdService.frmDeliveryTbs.valid" (click)="MyButtonAction('save')">Save
+            </button>&nbsp;&nbsp;
+          } @else {
+            <button kendoButton class="sh-icon sh-text" themeColor="info" [svgIcon]="checkIcon" style="width: 100px"
+                    (click)="MyButtonAction('update')">Update
+            </button>&nbsp;&nbsp;
+          }
+          <button kendoButton class="sh-icon sh-text" [themeColor]="myButton.clear.themeColor" [svgIcon]="xIcon"
+                  style="width: 100px" [disabled]="myButton.clear.disable"
+                  (click)="MyButtonAction('clear')">{{ myButton.clear.text }}
+          </button>&nbsp;&nbsp;
+          <button kendoButton class="sh-icon sh-text" [themeColor]="myButton.delete.themeColor" [svgIcon]="trashIcon"
+                  style="width: 100px" [disabled]="myButton.delete.disable" (click)="MyButtonAction('delete')">Delete
+          </button>
+        </div>
+      </div>
+<!--      <div class="w-full mt-4 flex justify-end">-->
+<!--        {{myProdService.frmDeliveryTbs.get('no_spb')?.value}}-->
+<!--        <button kendoButton class="sh-icon sh-text" [disabled]="myProdService.frmDeliveryTbs.get('_id')?.value === null" [themeColor]="'warning'" (click)="ChangeNoSpb()">Change</button>&nbsp;&nbsp;-->
+<!--        <button kendoButton class="sh-icon sh-text" (click)="MyButtonAction('test-save')">Update</button>-->
+<!--      </div>-->
+    </section>
+  </section>
+</div>

@@ -1,0 +1,164 @@
+<app-my-header [header]="'Update Estimasi TBS'" [optionstyle]="'green'" [showIcon]="false"></app-my-header>
+
+
+<div class="grid lg:grid-cols-2 md:grid-cols-1 gap-4" [formGroup]="frmTargetTbs">
+  <section id="form-isian">
+    <div  class="p-6 w-full max-w-2xl mx-auto bg-gray-600/95 rounded-lg shadow mt-20 space-y-6">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 md:grid-cols-2 gap-4 w-full border-1 border-gray-600 rounded-xs p-5 bg-gray-700 relative sh-icon">
+        <div
+          class="text-center p-1 border rounded-sm border-gray-500 text-green-500 sh-text sh-box fmontserrat-300">{{ myAppService.company.comp_name }}
+        </div>
+        <div
+          class="text-center p-1 border rounded-sm border-gray-500 text-green-500 sh-text sh-box fmontserrat-300">{{ myAppService.company.estate[0].label }}
+        </div>
+        <div class="lg:col-span-2 md:grid-cols-2 text-center">
+          <kendo-combobox [data]="myAppService.company.estate[defCompany.indexEst].divisi"
+                          formControlName="divisi"
+                          [valuePrimitive]="true"
+                          valueField="value"
+                          textField="label"
+                          (valueChange)="InputValueChange($event, 'divisi')"
+                          class="fquicksand-500 sh-icon" [style]="{color: '#e87f15', 'width': '70%'}">
+          </kendo-combobox>
+        </div>
+        <div class="lg:col-span-2 md:col-span-2">
+          <label class="block text-xs font-medium text-gray-400 mb-1 fmontserrat-300">Tahun<span
+            class="text-red-500 text-md">*</span></label>
+          <!--      <kendo-numerictextbox [format]="'n0'" [min]="2020" [max]="2100" formControlName="year" class="w-full sh-icon"/>-->
+          <kendo-datepicker format="MMM yyyy"
+                            formControlName="selectedDate"
+                            placeholder="Tahun"
+                            class="w-full sh-icon"
+                            activeView="year"
+                            bottomView="year"
+                            (valueChange)="InputValueChange($event, 'monthly')"
+                            [max]="myAppService.maxDate">
+          </kendo-datepicker>
+          <!--      <span *ngIf="frmTargetTbs.get('selectedDate')?.invalid && frmTargetTbs.get('year')?.touched" class="text-red-500 text-xs">Tahun wajib diisi</span>-->
+        </div>
+        <div class="lg:col-span-2 md:col-span-2">
+          <label class="block text-sm font-medium text-gray-400 mb-1">Target (TBS)<span
+            class="text-red-500">*</span></label>
+          <kendo-numerictextbox [format]="'n0'" [min]="0" formControlName="trgt" class="w-1/2 sh-icon"/>
+          <span *ngIf="frmTargetTbs.get('trgt')?.invalid && frmTargetTbs.get('trgt')?.touched" class="text-red-500 text-xs">Target wajib diisi</span>
+        </div>
+      </div>
+
+      <!-- Detail Realisasi -->
+      <fieldset formGroupName="real" class="border rounded-md p-4 mt-3 sh-icon">
+        <legend class="font-semibold text-md text-orange-500 mb-2 sh-text">Realisasi</legend>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Neto #1</label>
+            <kendo-numerictextbox
+              [format]="'n0'" [min]="0"
+              [spinners]="false"
+              formControlName="total_brt_nto1"
+              class="w-full sh-text" [readonly]="true" style="color: #4CAF50;">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Sortasi (Kg)</label>
+            <kendo-numerictextbox
+              [format]="'n0'"
+              [spinners]="false"
+              formControlName="total_sort_kg"
+              class="w-full" [readonly]="true" style="color: #4CAF50;">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Sortasi (%)</label>
+            <kendo-numerictextbox
+              [format]="'n1'"
+              [spinners]="false"
+              formControlName="avg_sort_pr"
+              class="w-full"
+              [readonly]="true" style="color: #4CAF50;">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">%</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Neto #2</label>
+            <kendo-numerictextbox
+              [format]="'n0'"
+              [spinners]="false"
+              formControlName="total_brt_nto2"
+              class="w-full" [readonly]="true" style="color: #4CAF50;">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 ft-inter-14 text-orange-500 font-bold sh-text">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+        </div>
+        <div class="mt-4 text-center">
+          <button kendoButton [svgIcon]="icon.pencil" [themeColor]="'secondary'">Update</button>
+        </div>
+      </fieldset>
+
+      <div class="flex justify-end gap-2 pt-6 border-t ">
+        <button
+          kendoButton
+          [themeColor]="'primary'"
+          [svgIcon]="icon.save"
+          [disabled]="frmTargetTbs.invalid"
+          (click)="onSave()"
+          type="button"
+          class="sh-icon font-semibold sh-text"
+        >
+          {{myButton.save.text}}
+        </button>
+        <button
+          kendoButton
+          [themeColor]="'warning'"
+          [svgIcon]="icon.clean"
+          type="button"
+          (click)="onClear()"
+          class="sh-icon sh-text"
+        >
+          {{ myButton.clear.text }}
+        </button>
+        <button
+          kendoButton
+          [themeColor]="'error'"
+          [svgIcon]="icon.trash"
+          type="button"
+          [disabled]="!frmTargetTbs.valid"
+          (click)="onDelete()"
+          class="sh-icon sh-text"
+        >
+          {{myButton.delete.text}}
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="grid-target">
+
+    <div class="mt-20">
+     <div class="p-6 w-full max-w-2xl mx-auto bg-gray-600/95 rounded-lg shadow mt-20 space-y-6">
+       <div class="lg:col-span-2 md:grid-cols-2 text-center">
+         <kendo-combobox [data]="myAppService.company.estate[defCompany.indexEst].divisi"
+                         formControlName="divisi"
+                         [valuePrimitive]="true"
+                         valueField="value"
+                         textField="label"
+                         (valueChange)="InputValueChange($event, 'divisi')"
+                         class="fquicksand-500 sh-icon" [style]="{color: '#e87f15', 'width': '50%'}">
+         </kendo-combobox>
+       </div>
+     </div>
+    </div>
+  </section>
+</div>

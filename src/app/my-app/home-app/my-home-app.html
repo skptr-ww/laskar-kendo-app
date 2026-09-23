@@ -1,0 +1,333 @@
+<app-my-header [header]="header" optionstyle="default" [showIcon]="false"></app-my-header>
+
+<div class="lg:w-1/2 md:w-1/2 mt-20 mx-auto justify-center items-center">
+  <div class=" lg:mx-auto block max-w-xl p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-950 hover:border-1 hover:border-orange-300">
+<!--    <div class="text-center text-orange-600 mb-3 sh-text ft-header-monserrat-18"> MAIN MENU</div>-->
+    <div class="relative">
+      <div class="w-full text-sm font-medium text-gray-900 bg-gray-300 border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        <div class="block w-full px-4 py-2 text-white bg-blue-700 border-b border-gray-200 rounded-t-lg cursor-pointer dark:bg-gray-800 dark:border-gray-600">
+          <div class="text-center dark:text-orange-600  ft-header-monserrat-18 sh-text">MAIN MENU</div>
+        </div>
+        <!--        <a [routerLink]="['/daily-panen']"-->
+        <!--           class="block w-full px-4 py-2 rounded-b-lg cursor-pointer hover:bg-gray-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">-->
+        <!--          <div class="ft-monserrat-14 hover:text-orange-400 sh-text-1 relative">-->
+        <!--            Update Daily Panen-->
+        <!--          </div>-->
+        <!--        </a>-->
+        <div (click)="ClickRouter('dashboard')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 relative flex">
+            <div>
+              <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Dashboard
+            </div>
+          </div>
+        </div>
+        <div (click)="ClickRouter('production')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 relative flex">
+            <div>
+              <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Production App
+            </div>
+          </div>
+        </div>
+<!--        <div (click)="ClickRouter('production-new')"-->
+<!--        <div (click)="OnClickProductionNew()"-->
+<!--             class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-blue-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8.737 8.737a21.49 21.49 0 0 1 3.308-2.724m0 0c3.063-2.026 5.99-2.641 7.331-1.3 1.827 1.828.026 6.591-4.023 10.64-4.049 4.049-8.812 5.85-10.64 4.023-1.33-1.33-.736-4.218 1.249-7.253m6.083-6.11c-3.063-2.026-5.99-2.641-7.331-1.3-1.827 1.828-.026 6.591 4.023 10.64m3.308-9.34a21.497 21.497 0 0 1 3.308 2.724m2.775 3.386c1.985 3.035 2.579 5.923 1.248 7.253-1.336 1.337-4.245.732-7.295-1.275M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>-->
+<!--              </svg>-->
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              Production App New-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+
+        <div (click)="ClickRouter('update-produksi')"
+             class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 relative flex">
+            <div>
+              <svg class="w-6 h-6 text-gray-800 dark:text-orange-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 20v-9l-4 1.125V20h4Zm0 0h8m-8 0V6.66667M16 20v-9l4 1.125V20h-4Zm0 0V7m0 0V4h4v3h-4ZM6 8l6-4 4 2.66667M11 9h2m-2 3h2"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Update Data Produksi PKS
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SALES KONTRAK ACCORDION ===== -->
+        <div class="border-b border-gray-200">
+          <!-- Header / Toggle -->
+          <div (click)="ToggleSalesKontrak()"
+               class="block w-full px-4 py-2 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+            <div class="ft-monserrat-14 sh-text-1 relative flex items-center">
+              <div>
+                <svg class="w-6 h-6 text-gray-800 dark:text-orange" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8 7V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1M3 18v-7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+                </svg>
+              </div>
+              &nbsp;&nbsp;
+              <div class="sh-text flex-1">
+                Kontrak Sales CPO / PK
+              </div>
+              <!-- Icon angle: up saat terbuka, down saat tertutup -->
+              <div class="ml-auto transition-transform duration-300" [class.rotate-180]="isSalesKontrakOpen">
+                <svg class="w-4 h-4 text-gray-600 dark:text-gray-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-menu dengan animasi slide -->
+          <div class="overflow-hidden transition-all duration-300 ease-in-out"
+               [style.max-height]="isSalesKontrakOpen ? '200px' : '0px'">
+            <div class="bg-gray-50 dark:bg-gray-800">
+              <!-- Sub-menu: New or Update Sales Kontrak -->
+              <div (click)="ClickRouter('sales-kontrak')"
+                   class="block w-full px-8 py-2 cursor-pointer border-t border-gray-200 hover:bg-gray-100 hover:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:text-white">
+                <div class="ft-monserrat-14 sh-text-1 flex items-center">
+<!--                  <svg class="w-4 h-4 text-orange-500 mr-2 flex-shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>-->
+<!--                  </svg>-->
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  New or Update Sales Kontrak
+                </div>
+              </div>
+              <!-- Sub-menu: New or Update Invoice -->
+              <div (click)="ClickRouter('delivery-sales-kontrak-new')"
+                   class="block w-full px-8 py-2 cursor-pointer border-t border-gray-200 hover:bg-gray-100 hover:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:text-white">
+                <div class="ft-monserrat-14 sh-text-1 flex items-center">
+                  <!--                  <svg class="w-4 h-4 text-orange-500 mr-2 flex-shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+                  <!--                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>-->
+                  <!--                  </svg>-->
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h6l2 4m-8-4v8H9m4-8V6c0-.26522-.1054-.51957-.2929-.70711C12.5196 5.10536 12.2652 5 12 5H4c-.26522 0-.51957.10536-.70711.29289C3.10536 5.48043 3 5.73478 3 6v9h2m14 0h2v-4m0 0h-5M8 8.66669V10l1.5 1.5m10 5c0 1.3807-1.1193 2.5-2.5 2.5s-2.5-1.1193-2.5-2.5S15.6193 14 17 14s2.5 1.1193 2.5 2.5Zm-10 0C9.5 17.8807 8.38071 19 7 19s-2.5-1.1193-2.5-2.5S5.61929 14 7 14s2.5 1.1193 2.5 2.5Z"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  Delivery Sales Kontrak
+                </div>
+              </div>
+              <!-- Sub-menu: New or Update Invoice -->
+              <div (click)="ClickRouter('sales-invoice')"
+                   class="block w-full px-8 py-2 cursor-pointer border-t border-gray-200 hover:bg-gray-100 hover:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:text-white">
+                <div class="ft-monserrat-14 sh-text-1 flex items-center">
+                  <!--                  <svg class="w-4 h-4 text-orange-500 mr-2 flex-shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+                  <!--                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>-->
+                  <!--                  </svg>-->
+                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11c.889-.086 1.416-.543 2.156-1.057a22.323 22.323 0 0 0 3.958-5.084 1.6 1.6 0 0 1 .582-.628 1.549 1.549 0 0 1 1.466-.087c.205.095.388.233.537.406a1.64 1.64 0 0 1 .384 1.279l-1.388 4.114M7 11H4v6.5A1.5 1.5 0 0 0 5.5 19v0A1.5 1.5 0 0 0 7 17.5V11Zm6.5-1h4.915c.286 0 .372.014.626.15.254.135.472.332.637.572a1.874 1.874 0 0 1 .215 1.673l-2.098 6.4C17.538 19.52 17.368 20 16.12 20c-2.303 0-4.79-.943-6.67-1.475"/>
+                  </svg>
+                  &nbsp;&nbsp;
+                  New or Update Invoice
+                </div>
+              </div>
+              <!-- Sub-menu: New or Update Invoice -->
+<!--              <div (click)="ClickRouter('delivery-sales-kontrak-new')"-->
+<!--                   class="block w-full px-8 py-2 cursor-pointer border-t border-gray-200 hover:bg-gray-100 hover:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:text-white">-->
+<!--                <div class="ft-monserrat-14 sh-text-1 flex items-center">-->
+<!--                  &lt;!&ndash;                  <svg class="w-4 h-4 text-orange-500 mr-2 flex-shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">&ndash;&gt;-->
+<!--                  &lt;!&ndash;                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/>&ndash;&gt;-->
+<!--                  &lt;!&ndash;                  </svg>&ndash;&gt;-->
+<!--                  <svg class="w-6 h-6 text-gray-800 dark:text-orange-700" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h6l2 4m-8-4v8H9m4-8V6c0-.26522-.1054-.51957-.2929-.70711C12.5196 5.10536 12.2652 5 12 5H4c-.26522 0-.51957.10536-.70711.29289C3.10536 5.48043 3 5.73478 3 6v9h2m14 0h2v-4m0 0h-5M8 8.66669V10l1.5 1.5m10 5c0 1.3807-1.1193 2.5-2.5 2.5s-2.5-1.1193-2.5-2.5S15.6193 14 17 14s2.5 1.1193 2.5 2.5Zm-10 0C9.5 17.8807 8.38071 19 7 19s-2.5-1.1193-2.5-2.5S5.61929 14 7 14s2.5 1.1193 2.5 2.5Z"/>-->
+<!--                  </svg>-->
+<!--                  &nbsp;&nbsp;-->
+<!--                  Delivery Sales Kontrak New-->
+<!--                </div>-->
+
+              </div>
+          </div>
+        </div>
+        <!-- ===== END SALES KONTRAK ACCORDION ===== -->
+
+
+
+        <!--        <div (click)="ClickRouter('sales-kontrak')"-->
+<!--             class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-orange" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M8 7V6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1M3 18v-7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>-->
+<!--              </svg>-->
+
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              Kontrak Sales CPO / PK-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <a [routerLink]="['/curah-hujan-new']"-->
+<!--           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">-->
+<!--                <path fill-rule="evenodd" d="M9 15a6 6 0 1 1 12 0 6 6 0 0 1-12 0Zm3.845-1.855a2.4 2.4 0 0 1 1.2-1.226 1 1 0 0 1 1.992-.026c.426.15.809.408 1.111.749a1 1 0 1 1-1.496 1.327.682.682 0 0 0-.36-.213.997.997 0 0 1-.113-.032.4.4 0 0 0-.394.074.93.93 0 0 0 .455.254 2.914 2.914 0 0 1 1.504.9c.373.433.669 1.092.464 1.823a.996.996 0 0 1-.046.129c-.226.519-.627.94-1.132 1.192a1 1 0 0 1-1.956.093 2.68 2.68 0 0 1-1.227-.798 1 1 0 1 1 1.506-1.315.682.682 0 0 0 .363.216c.038.009.075.02.111.032a.4.4 0 0 0 .395-.074.93.93 0 0 0-.455-.254 2.91 2.91 0 0 1-1.503-.9c-.375-.433-.666-1.089-.466-1.817a.994.994 0 0 1 .047-.134Zm1.884.573.003.008c-.003-.005-.003-.008-.003-.008Zm.55 2.613s-.002-.002-.003-.007a.032.032 0 0 1 .003.007ZM4 14a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1Zm3-2a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1Zm6.5-8a1 1 0 0 1 1-1H18a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0v-.796l-2.341 2.049a1 1 0 0 1-1.24.06l-2.894-2.066L6.614 9.29a1 1 0 1 1-1.228-1.578l4.5-3.5a1 1 0 0 1 1.195-.025l2.856 2.04L15.34 5h-.84a1 1 0 0 1-1-1Z" clip-rule="evenodd"/>-->
+<!--              </svg>-->
+
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              Curah Hujan New-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </a>-->
+        <div (click)="ClickRouter('ha-statement')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 relative flex">
+            <div>
+              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5.005 11.19V12l6.998 4.042L19 12v-.81M5 16.15v.81L11.997 21l6.998-4.042v-.81M12.003 3 5.005 7.042l6.998 4.042L19 7.042 12.003 3Z"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Update Ha Statement
+            </div>
+          </div>
+        </div>
+        <!--        <a [routerLink]="['/prod-tbs-inti']" class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+        <!--          <div class="ft-monserrat-14 hover:text-orange-400 sh-text-1 relative">TBS Inti</div>-->
+        <!--        </a>-->
+        <div (click)="ClickRouter('update-pemanen')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 flex">
+            <div class="">
+              <svg class="w-6 h-6 text-green-500 dark:text-green-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd"
+                      d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z"
+                      clip-rule="evenodd"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Update Data Pemanen
+            </div>
+          </div>
+        </div>
+        <div (click)="ClickRouter('pihak-3')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 flex">
+            <div class="">
+              <svg class="w-6 h-6 text-orange-500 dark:text-orange-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd"
+                      d="M12 6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm-1.5 8a4 4 0 0 0-4 4 2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-3Zm6.82-3.096a5.51 5.51 0 0 0-2.797-6.293 3.5 3.5 0 1 1 2.796 6.292ZM19.5 18h.5a2 2 0 0 0 2-2 4 4 0 0 0-4-4h-1.1a5.503 5.503 0 0 1-.471.762A5.998 5.998 0 0 1 19.5 18ZM4 7.5a3.5 3.5 0 0 1 5.477-2.889 5.5 5.5 0 0 0-2.796 6.293A3.501 3.501 0 0 1 4 7.5ZM7.1 12H6a4 4 0 0 0-4 4 2 2 0 0 0 2 2h.5a5.998 5.998 0 0 1 3.071-5.238A5.505 5.505 0 0 1 7.1 12Z"
+                      clip-rule="evenodd"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Update Data Supplier TBS / CPO / PK
+            </div>
+          </div>
+        </div>
+
+
+<!--        <div (click)="ClickRouter('curah-hujan')"-->
+<!--           class="block w-full px-4 py-2 rounded-b-lg cursor-pointer hover:bg-gray-700 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">-->
+<!--          &lt;!&ndash;           class="block w-full px-4 py-2 border-b border-blue-600 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">&ndash;&gt;-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"-->
+<!--                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                      d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>-->
+<!--              </svg>-->
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              Update Curah Hujan-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div (click)="ClickRouter('curah-hujan-new')"-->
+<!--           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">-->
+<!--                <path fill-rule="evenodd" d="M9 15a6 6 0 1 1 12 0 6 6 0 0 1-12 0Zm3.845-1.855a2.4 2.4 0 0 1 1.2-1.226 1 1 0 0 1 1.992-.026c.426.15.809.408 1.111.749a1 1 0 1 1-1.496 1.327.682.682 0 0 0-.36-.213.997.997 0 0 1-.113-.032.4.4 0 0 0-.394.074.93.93 0 0 0 .455.254 2.914 2.914 0 0 1 1.504.9c.373.433.669 1.092.464 1.823a.996.996 0 0 1-.046.129c-.226.519-.627.94-1.132 1.192a1 1 0 0 1-1.956.093 2.68 2.68 0 0 1-1.227-.798 1 1 0 1 1 1.506-1.315.682.682 0 0 0 .363.216c.038.009.075.02.111.032a.4.4 0 0 0 .395-.074.93.93 0 0 0-.455-.254 2.91 2.91 0 0 1-1.503-.9c-.375-.433-.666-1.089-.466-1.817a.994.994 0 0 1 .047-.134Zm1.884.573.003.008c-.003-.005-.003-.008-.003-.008Zm.55 2.613s-.002-.002-.003-.007a.032.032 0 0 1 .003.007ZM4 14a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1Zm3-2a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1Zm6.5-8a1 1 0 0 1 1-1H18a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0v-.796l-2.341 2.049a1 1 0 0 1-1.24.06l-2.894-2.066L6.614 9.29a1 1 0 1 1-1.228-1.578l4.5-3.5a1 1 0 0 1 1.195-.025l2.856 2.04L15.34 5h-.84a1 1 0 0 1-1-1Z" clip-rule="evenodd"/>-->
+<!--              </svg>-->
+
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              Curah Hujan New-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div (click)="ClickRouter('new-curah-hujan')"-->
+<!--           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">-->
+<!--          <div class="ft-monserrat-14 sh-text-1 relative flex">-->
+<!--            <div>-->
+<!--              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"-->
+<!--                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">-->
+<!--                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
+<!--                      d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>-->
+<!--              </svg>-->
+<!--            </div>-->
+<!--            &nbsp;&nbsp;-->
+<!--            <div class="sh-text">-->
+<!--              New Curah Hujan-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+        <div (click)="ClickRouter('curah-hujan')"
+           class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white border-left-menu">
+          <div class="ft-monserrat-14 sh-text-1 relative flex">
+            <div>
+              <svg class="w-6 h-6 text-gray-800 dark:text-green-500" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 5V3m0 18v-2M7.05 7.05 5.636 5.636m12.728 12.728L16.95 16.95M5 12H3m18 0h-2M7.05 16.95l-1.414 1.414M18.364 5.636 16.95 7.05M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+              </svg>
+            </div>
+            &nbsp;&nbsp;
+            <div class="sh-text">
+              Curah Hujan
+            </div>
+          </div>
+        </div>
+
+
+
+        <!--        <a [routerLink]="['/update-pemanen-new']" class="block w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">-->
+        <!--          <span class="ft-monserrat-12 hover:sh-text">Update Data Pihak Ke Tiga</span>-->
+        <!--        </a>-->
+        <!--        <a href="#" class="block w-full px-4 py-2 rounded-b-lg cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">-->
+        <!--          <span class="ft-monserrat-12">TBS Plasma</span>-->
+        <!--        </a>-->
+        <!--        <a [routerLink]="['/ha-statement']" class="block w-full px-4 py-2 rounded-b-lg cursor-pointer hover:bg-gray-100 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white border-left-menu">-->
+        <!--          <div class="ft-monserrat-14 hover:text-orange-400 sh-text-1 relative">Update Hectare Statement</div>-->
+        <!--        </a>-->
+      </div>
+    </div>
+  </div>
+</div>

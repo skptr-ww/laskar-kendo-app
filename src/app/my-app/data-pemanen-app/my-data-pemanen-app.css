@@ -1,0 +1,89 @@
+.main-container {
+  margin-top: 80px;
+  width: 100%;
+  /*margin-left: auto;*/
+  /*margin-right: auto;*/
+  border: 1px solid var(--color-gray-600);
+  background-color: var(--color-gray-800);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.required-asterisk {
+  color: red;
+}
+
+.k-label.label-input::first-letter {
+  color: red;
+}
+
+
+
+.label-input {
+  font-size: 14px;
+}
+
+.table-container {
+  margin-top: 80px;
+  width: 100%;
+  border: 1px solid var(--color-gray-600);
+  background-color: var(--color-gray-800);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/*:host ::ng-deep .styled-textbox .k-input-inner::placeholder {*/
+/*  color: var(--color-gray-700) !important; !* Your desired color *!*/
+/*}*/
+
+.k-grid .k-table-td.k-selected {
+  background-color: #4f46e5 !important; /* Indigo-600 */
+  color: white !important;
+}
+
+.k-grid .k-table-td:hover:not(.k-selected) {
+  background-color: var(--color-orange-400) !important; /* gray-700 */
+  color: var(--color-gray-900) !important;
+}
+
+placeholder {
+  color: var(--color-gray-700);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+}
+
+:host ::ng-deep .styled-textbox::placeholder {
+  color: var(--color-gray-400) !important; /* Your desired color */
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  opacity: 1;
+}
+
+/* Selected Row/Cell */
+:host ::ng-deep .k-grid .k-table-row.k-selected > .k-table-td,
+:host ::ng-deep .k-grid .k-table-td.k-selected {
+  background-color: #4f46e5 !important; /* Indigo-600 */
+  color: white !important;
+}
+
+/* Hovered Row/Cell */
+:host ::ng-deep .k-grid .k-table-row:hover > .k-table-td,
+:host ::ng-deep .k-grid .k-table-td:hover:not(.k-selected) {
+  background-color: var(--color-purple-900) !important;
+  color: var(--color-purple-200) !important;
+}
+
+:host ::ng-deep .k-grid td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500); /* Row border */
+  /*border-right: 1px solid #d1d5db;  !* Optional: for vertical cell borders *!*/
+}
+
+/* Remove right border from the last cell to avoid double borders */
+:host ::ng-deep .k-grid td.k-table-td:last-child {
+  border-right: none;
+}
+
+:host ::ng-deep .k-grid tr.k-table-row:last-child td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500) !important; /* or your preferred border color */
+}
+

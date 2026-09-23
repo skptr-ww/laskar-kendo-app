@@ -1,0 +1,13 @@
+.form-grid {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+.form-field {
+  display: grid;
+  gap: 4px;
+}
+
+.bg-readOnly .k-input {
+  background-color: #a1a3a5; /* Light Blue Background */
+}

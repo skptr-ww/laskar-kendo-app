@@ -1,0 +1,8 @@
+<app-popupmsg-app [message]="myAppService.toastMsg"></app-popupmsg-app>
+
+@if(myAppService.isLoading) {
+  <div class="fixed inset-0 bg-gray-700 z-50 flex items-center justify-center loading-overlay">
+    <span class="loader-1"></span>
+  </div>
+}
+<router-outlet />

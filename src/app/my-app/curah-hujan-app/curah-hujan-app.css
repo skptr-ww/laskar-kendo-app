@@ -1,0 +1,15 @@
+:host ::ng-deep .k-grid td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500); /* Row border */
+  /*border-right: 1px solid #d1d5db;  !* Optional: for vertical cell borders *!*/
+}
+
+/* Remove right border from the last cell to avoid double borders */
+:host ::ng-deep .k-grid td.k-table-td:last-child {
+  border-right: none;
+}
+
+:host ::ng-deep .k-grid tr.k-table-row:last-child td.k-table-td {
+  border-bottom: 1px solid var(--color-gray-500) !important; /* or your preferred border color */
+}
+
+

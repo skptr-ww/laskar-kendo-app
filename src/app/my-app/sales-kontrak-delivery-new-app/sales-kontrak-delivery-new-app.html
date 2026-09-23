@@ -1,0 +1,756 @@
+<app-my-header [header]="headerTitle" [optionstyle]="'default'"></app-my-header>
+
+<section id="main-container">
+  <div class="mt-20">
+    <div class="flex justify-center">
+      <kendo-datepicker
+        [(ngModel)]="currDate.date"
+        [format]="'MMMM yyyy'"
+        activeView="year"
+        bottomView="year"
+        class="ft-monserrat-14 sh-text sh-icon"
+        [max]="maxDate"
+        [style]="{width: '220px'}"
+        (valueChange)="InputValueChange($event, 'date_kon')"
+        placeholder="bulan dan tahun kontrak">
+      </kendo-datepicker>&nbsp;&nbsp;
+    </div>
+    @if (listKontrakSales.length > 0) {
+      <div class="grid grid-cols-1 gap-2 p-2 mt-4">
+        <!--    grid sales kontrak-->
+        <div class="xl:w[50%] lg:w-[75%] md:w-[90%] sm:w-[100%] mx-auto">
+          <div class="text-center  mb-2 sh-text-0">
+            <span class="text-blue-500 text-2xl">LIST KONTRAK SALES</span>&nbsp;&nbsp;
+            <span class="text-green-500 text-xl">{{ currDate.date | date: 'MMM yyyy' }}</span>
+          </div>
+          <kendo-grid
+            [kendoGridBinding]="listKontrakSales"
+            [selectable]=" {mode: 'single'}"
+            [(selectedKeys)]="selectedKeysGrid1"
+            [loading]="isLoadingGrid1"
+            [groupable]="true" [group]="group"
+            (selectionChange)="InputValueChange($event, 'selected-grid')"
+            kendoGridSelectBy class="shadow-xl">
+            <kendo-grid-column [headerClass]="'text-center'" [width]="20"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">No</div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                <div class="font-grid-value sh-text-0 text-center">{{ rowIndex + 1 }}</div>
+              </ng-template>
+            </kendo-grid-column>
+            <!--            tanggal delivery-->
+            <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Tgl
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-center">
+                  {{ dataItem.tgl_kon | date: 'dd' }}
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="70"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">No Kontrak
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-center">
+                  {{ dataItem.no_kon }}
+                </div>
+              </ng-template>
+
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="90"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Nama Supplier
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-center">
+                  {{ dataItem.nm_supp }}
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <div class="ft-inter-14 text-right">
+                  <div class="sh-text font-grid-footer">TOTAL CPO</div>
+                  <div class="sh-text font-grid-footer">TOTAL KERNEL</div>
+                </div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'true', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Jumlah
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-right">
+                  {{ dataItem.jml | number: '1.0-0' }}
+                </div>
+              </ng-template>
+<!--              <ng-template kendoGridGroupFooterTemplate>-->
+<!--                <div class="font-grid-footer sh-text text-right text-orange-500">-->
+<!--                  {{ summaryGrid1.cpo | number: '1.0-0' }}-->
+<!--                </div>-->
+<!--              </ng-template>-->
+
+              <ng-template kendoGridFooterTemplate>
+                <div class="ft-inter-14 w-full">
+                  <div class="font-grid-footer sh-text  text-right">{{ summaryGrid1.cpo | number: '1.0-0' }}</div>
+                  <div class="font-grid-footer sh-text  text-right">{{ summaryGrid1.pk | number: '1.0-0' }}</div>
+                </div>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Terkirim
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-right">
+                  {{ dataItem.terkirim | number: '1.0-0' }}
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <div class="ft-inter-14 text-left">
+                  <div class="sh-text font-grid-footer">Kg</div>
+                  <div class="sh-text font-grid-footer">Kg</div>
+                </div>
+              </ng-template>
+
+            </kendo-grid-column>
+            <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                               [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                               [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+              <ng-template kendoGridHeaderTemplate>
+                <div class="sh-text font-grid-header text-center text-green-200" [style]="{width: '100%'}">Sisa
+                </div>
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                @if(dataItem.terkirim - dataItem.jml < 0){
+                  <div class="font-grid-value  sh-text text-right text-orange-500">
+                    {{dataItem.terkirim - dataItem.jml | number: '1.0-0'}}
+                  </div>
+                }
+                @if(dataItem.terkirim - dataItem.jml > 0){
+                  <div class="font-grid-value  sh-text text-right text-blue-300">
+                    {{dataItem.terkirim - dataItem.jml | number: '1.0-0'}}
+                  </div>
+                }
+                @if(dataItem.terkirim - dataItem.jml === 0){
+                  <div class="font-grid-value  sh-text text-right text-green-500">
+                    {{dataItem.terkirim - dataItem.jml | number: '1.0-0'}}
+                  </div>
+                }
+<!--                <div class="font-grid-value  sh-text text-right" [ngClass]="(dataItem.terkirim - dataItem.jml) < 0 ? 'text-orange-500' : 'text-green-500'">-->
+<!--                  {{dataItem.terkirim - dataItem.jml | number: '1.0-0'}}-->
+<!--                </div>-->
+              </ng-template>
+              <ng-template kendoGridCellTemplate let-dataItem let-rowIndex="rowIndex">
+                <div class="font-grid-value  sh-text text-right">
+                  {{ dataItem.jml | number: '1.0-0' }}
+                </div>
+              </ng-template>
+              <ng-template kendoGridFooterTemplate>
+                <div class="ft-inter-14 text-left">
+<!--                  <div class="sh-text font-grid-footer">Kg</div>-->
+<!--                  <div class="sh-text font-grid-footer">Kg</div>-->
+                </div>
+              </ng-template>
+            </kendo-grid-column>
+
+          </kendo-grid>
+        </div>
+        <!--    grid sales delivery-->
+        <div class="xl:w-[85%] lg:w-[85%] md:w-[100%] sm:w-[100%] mx-auto" id="print-grid-sales-delivery">
+          <form [formGroup]="form">
+            <div class="text-center text-2xl sh-text-0"
+                 [ngClass]="form.get('prod')?.value === 'Cpo' ? 'text-orange-500' : 'text-green-500'">
+              {{ form.get('nm_supp')?.value }}
+            </div>
+            <div class="fmontserrat-300 text-center text-xl text-blue-400 sh-text-0">{{ form.get('no_kon')?.value }}
+            </div>
+            <div
+              class="fmontserrat-300 text-center text-xl text-green-400 sh-text-0">{{ form.get('jml')?.value | number: '1.0-0' }}
+              Kg
+            </div>
+            <div
+              class="fmontserrat-400 text-center text-sm text-gray-400 sh-text-0">{{ form.get('tgl_kon')?.value | date: 'dd MMM yyyy' }}
+            </div>
+
+            <div class="mt-4 pl-2 grid grid-cols-3">
+              <div class="col-span-2">
+                <button
+                  kendoButton
+                  themeColor="success"
+                  [svgIcon]="icon.plus" size="small"
+                  (click)="OnclickAddDeliveryItem()">
+                  Add Data
+                </button>&nbsp;&nbsp;
+                <button
+                  kendoButton
+                  themeColor="warning" [svgIcon]="icon.pencil" size="small"
+                  [disabled]="selectedKeysGrid2.length === 0"
+                  (click)="OnClickEditDeliveryItem()">
+                  Edit Data
+                </button>&nbsp;&nbsp;
+                <button
+                  kendoButton
+                  themeColor="primary"
+                  [disabled]="selectedKeysGrid2.length === 0"
+                  [svgIcon]="icon.delete" size="small"
+                  (click)="OnClickDeleteDeliveryItem()">
+                  Delete
+                </button>&nbsp;&nbsp;
+                <button
+                  kendoButton
+                  themeColor="info"
+                  [disabled]="deliveryItems.controls.length === 0"
+                  [svgIcon]="icon.print" size="small"
+                  (click)="OnClickPrintDelivery()">
+                  Print Delivery Data
+                </button>
+              </div>
+              <div class="justify-end text-right">
+                <button
+                  kendoButton
+                  themeColor="tertiary"
+                  [svgIcon]="icon.refresh" size="small"
+                  (click)="OnClickRefreshGrid2()">
+                  <span class="sh-text-0 fmontserrat-400">Refresh</span>
+                </button>&nbsp;&nbsp;
+
+              </div>
+            </div>
+            <div class="p-2" formArrayName="delivery_items">
+              <kendo-grid #grid2
+                [data]="deliveryItems.controls"
+                [selectable]=" {mode: 'single'}"
+                [(selectedKeys)]="selectedKeysGrid2"
+                (selectionChange)="InputValueChange($event, 'selected-grid-2')"
+                kendoGridSelectBy
+                [loading]="isLoadingGrid2">
+                <kendo-grid-column [headerClass]="'text-center'" [width]="30"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-right': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">No
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div class="font-grid-value sh-text-0 text-center">{{ rowIndex + 1 }}</div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="ft-inter-14 text-right font-grid-footer">TOTAL</div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">Tgl Delivery
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                      {{ deliveryItems.at(rowIndex).get('tgl_delivery')?.value | date: 'dd MMM yyyy' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="50"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">No Surat
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                      {{ deliveryItems.at(rowIndex).get('no_srt_jln')?.value }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                @if(myAppService.isMobile){
+                  <kendo-grid-column [headerClass]="'text-center'" [width]="90"
+                                     [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                     [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                    <ng-template kendoGridHeaderTemplate>
+                      <div class="sh-text font-grid-header text-center text-green-200"
+                           [style]="{width: '100%'}">No Segel
+                      </div>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                      <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                        {{ deliveryItems.at(rowIndex).get('no_sgl')?.value }}
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                     [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                     [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                    <ng-template kendoGridHeaderTemplate>
+                      <div class="sh-text font-grid-header text-center text-green-200"
+                           [style]="{width: '100%'}">Truck Id
+                      </div>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                      <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                        {{ deliveryItems.at(rowIndex).get('ve_id')?.value }}
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                     [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                     [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                    <ng-template kendoGridHeaderTemplate>
+                      <div class="sh-text font-grid-header text-center text-green-200"
+                           [style]="{width: '100%'}">Nama Supir
+                      </div>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                      <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                        {{ deliveryItems.at(rowIndex).get('drv_nm')?.value }}
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                     [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                     [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                    <ng-template kendoGridHeaderTemplate>
+                      <div class="sh-text font-grid-header text-center text-green-200"
+                           [style]="{width: '100%'}">Jam Masuk
+                      </div>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                      <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                        {{ deliveryItems.at(rowIndex).get('jam_msk')?.value | date: 'HH:MM:ss' }}
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                  <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                     [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                     [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                    <ng-template kendoGridHeaderTemplate>
+                      <div class="sh-text font-grid-header text-center text-green-200"
+                           [style]="{width: '100%'}">Jam Keluar
+                      </div>
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                      <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                        {{ deliveryItems.at(rowIndex).get('jam_klr')?.value | date: 'HH:MM:ss' }}
+                      </div>
+                    </ng-template>
+                  </kendo-grid-column>
+                }
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">Kg Masuk
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-right">
+                      {{ deliveryItems.at(rowIndex).get('kg_msk')?.value | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">Kg Keluar
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-right">
+                      {{ deliveryItems.at(rowIndex).get('kg_klr')?.value | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">Jumlah
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-right">
+<!--                      {{ deliveryItems.at(rowIndex).get('kg_klr')?.value - deliveryItems.at(rowIndex).get('kg_msk')?.value | number: '1.0-0' }}-->
+                      {{deliveryItems.at(rowIndex).get('kg_nto')?.value | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div
+                      class="font-grid-footer text-right sh-text-0">{{ summaryGrid1.jml_delivery | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="60"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">Sisa
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex" >
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-right" [ngClass]="hitungSisaPerBaris(rowIndex) < 0 ? 'text-red-500' : 'text-green-500'">
+                      {{ hitungSisaPerBaris(rowIndex) | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridFooterTemplate>
+                    <div class="font-grid-footer text-right sh-text-0" >
+                      {{ hitungSisaAkhir() | number: '1.0-0' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">ALB %
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center"
+                         [ngClass]="deliveryItems.at(rowIndex).get('alb')?.value > 5 ? 'text-red-500' : 'text-green-500'">
+                      {{ deliveryItems.at(rowIndex).get('alb')?.value | number: '1.0-2' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">AIR %
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                      {{ deliveryItems.at(rowIndex).get('air')?.value | number: '1.0-2' }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+                <kendo-grid-column [headerClass]="'text-center'" [width]="40"
+                                   [headerStyle]="{'background-color': '#0a2c42', 'color': '#01121c'}"
+                                   [footerStyle]="{'background-color': '#1B5E20', 'color': '#fff', 'border-left': 'none', 'overflow': 'visible'}">
+                  <ng-template kendoGridHeaderTemplate>
+                    <div class="sh-text font-grid-header text-center text-green-200"
+                         [style]="{width: '100%'}">
+                    </div>
+                  </ng-template>
+                  <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    <div [formGroupName]="rowIndex" class="font-grid-value sh-text-0 text-center">
+                      {{ deliveryItems.at(rowIndex).get('trnspt')?.value }}
+                    </div>
+                  </ng-template>
+                </kendo-grid-column>
+              </kendo-grid>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    } @else {
+      <div class="mt-20 text-3xl fmontserrat-600 text-center text-red-300">TIDAK ADA DATA KONTRAK DI TEMUKAN</div>
+    }
+  </div>
+</section>
+
+<section id="input-sales-delivery">
+  @if (showInputDelivery) {
+    <kendo-dialog
+      [width]="700"
+      [height]="750"
+      (close)="MyButtonAction('close', 'close')"
+      [animation]="true">
+      <kendo-dialog-titlebar>
+        <span class="fmontserrat-400 sh-text-0 text-shadow-orange-500">Input Delivery Kontrak Sales</span>
+      </kendo-dialog-titlebar>
+      <div class="fmontserrat-500 text-xl text-orange-700 text-center sh-text">Delivery Sales Kontrak'</div>
+      <div
+        class="fmontserrat-500 text-sm text-yellow-700 text-center sh-text">{{ form.get('tgl_kon')?.value | date: 'dd MMMM yyyy' }}
+      </div>
+      <div class="fmontserrat-500 text-sm text-blue-500 text-center sh-text">{{ form.get('no_kon')?.value }}</div>
+      <form class="p-4 grid gap-3" [formGroup]="frmDelivery">
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Tgl. Delivery <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-datepicker
+              formControlName="tgl_delivery"
+              [format]="'dd MMM yyyy'"
+              class="sh-icon ft-monserrat-14"
+              [style]="{width: '100%'}"
+              (valueChange)="OnChangeDateDelivery($event)"
+              placeholder="tanggal delivery">
+            </kendo-datepicker>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">No Do <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="no_do"
+              class="w-full sh-icon"
+              placeholder="no. do">
+            </kendo-textbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">No Surat Jalan <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="no_srt_jln"
+              class="w-full sh-icon"
+              placeholder="no. surat jalan">
+            </kendo-textbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">No Segel <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="no_sgl"
+              class="w-full sh-icon"
+              placeholder="no segel">
+            </kendo-textbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Id Truck <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="ve_id"
+              class="w-full sh-icon"
+              placeholder="id truck">
+            </kendo-textbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Nama Supir <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="drv_nm"
+              class="w-full sh-icon"
+              placeholder="nama supir">
+            </kendo-textbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Tgl & Jam Masuk <span
+              class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <kendo-datepicker
+                formControlName="jam_msk"
+                format="dd MMM yy"
+                class="sh-icon"
+                [style]="{width: '100%'}"
+                placeholder="jam keluar">
+              </kendo-datepicker>
+              <kendo-timepicker
+                formControlName="jam_msk"
+                format="HH:mm:ss"
+                class="sh-icon"
+                [style]="{width: '100%'}"
+                placeholder="jam keluar">
+              </kendo-timepicker>
+            </div>
+
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Tgl & Jam Keluar <span
+              class="text-red-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <kendo-datepicker
+                formControlName="jam_klr"
+                format="dd MMM yy"
+                class="sh-icon"
+                [style]="{width: '100%'}"
+                placeholder="jam masuk">
+              </kendo-datepicker>
+              <kendo-timepicker
+                formControlName="jam_klr"
+                format="HH:mm:ss"
+                class="sh-icon"
+                [style]="{width: '100%'}"
+                placeholder="jam masuk">
+              </kendo-timepicker>
+            </div>
+
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Jumlah Timbang Masuk <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-numerictextbox
+              (valueChange)="InputValueChange($event,'kg-nto')"
+              formControlName="kg_msk"
+              [format]="'n0'"
+              [decimals]="0"
+              [spinners]="false"
+              class="w-full"
+              [style]="{width: '100%'}"
+              placeholder="kg masuk">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Jumlah Timbang Keluar <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-numerictextbox
+              (valueChange)="InputValueChange($event, 'kg-nto')"
+              formControlName="kg_klr"
+              [format]="'n0'"
+              [decimals]="0"
+              [spinners]="false"
+              class="w-full"
+              [style]="{width: '100%'}"
+              placeholder="kg keluar">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Berat Bersih <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-numerictextbox
+              formControlName="kg_nto"
+              [format]="'n0'"
+              [decimals]="0"
+              [readonly]="false"
+              [min]="0"
+              [step]="1"
+              [spinners]="false"
+              class="w-full"
+              [style]="{width: '100%'}"
+              placeholder="berat bersih">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">Kg</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            @if(form.get('prod')?.value === 'Cpo') {
+              <label class="text-gray-400 text-sm sh-text fmontserrat-400">ALB <span
+                class="text-red-500">*</span>
+              </label>
+            }@else {
+              <label class="text-gray-400 text-sm sh-text fmontserrat-400">Kotoran <span
+                class="text-red-500">*</span>
+              </label>
+            }
+
+            <kendo-numerictextbox
+              formControlName="alb"
+              [format]="'n2'"
+              [decimals]="2"
+              [spinners]="false"
+              class="w-full"
+              [style]="{width: '100%'}"
+              placeholder="alb %">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">%</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">AIR <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-numerictextbox
+              formControlName="air"
+              [format]="'n2'"
+              [decimals]="2"
+              [spinners]="false"
+              class="w-full"
+              [style]="{width: '100%'}"
+              placeholder="ALB %">
+              <ng-template kendoSuffixTemplate>
+                <kendo-textbox-separator></kendo-textbox-separator>
+                <span class="p-1 text-orange-400 font-bold fmontserrat-400 text-sm">%</span>
+              </ng-template>
+            </kendo-numerictextbox>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-gray-400 text-sm sh-text fmontserrat-400">Transportir <span
+              class="text-red-500">*</span>
+            </label>
+            <kendo-textbox
+              formControlName="trnspt"
+              class="w-full sh-icon"
+              placeholder="transportir">
+            </kendo-textbox>
+          </div>
+        </div>
+
+        <div class="mt-4 flex gap-2 justify-end">
+          <button
+            kendoButton
+            [themeColor]="myButton.save.themeColor"
+            [svgIcon]="icon.save"
+            [disabled]="!frmDelivery.valid"
+            (click)="MyButtonAction('save', 'save')" class="fmontserrat-500 w-28">
+            {{ myButton.save.text }}
+          </button>&nbsp;&nbsp;
+          <button
+            kendoButton
+            [themeColor]="myButton.delete.themeColor"
+            [svgIcon]="icon.delete"
+            (click)="MyButtonAction('delete', 'delete')" class="fmontserrat-500">
+            {{ myButton.delete.text }}
+          </button>
+          <!--        [disabled]="myButton.save.text !== 'Update'"-->
+        </div>
+
+
+      </form>
+
+      <kendo-dialog-actions>
+        <button kendoButton themeColor="primary" (click)="MyButtonAction('haii','close')">Decline</button>
+      </kendo-dialog-actions>
+    </kendo-dialog>
+  }
+
+</section>
+
